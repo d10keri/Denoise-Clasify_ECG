@@ -1,0 +1,111 @@
+{
+  "generated_at": "2026-11-28T23:32:10.846371",
+  "mode": "esp32s3_COM9",
+  "baud": 921600,
+  "n_total_beats": 69,
+  "stress_200bpm": null,
+  "pooled_parity": {
+    "label_agree_vs_ppq_pct": 100.0,
+    "max_logit_diff_vs_ppq": 0.000248,
+    "label_agree_vs_fp32_pct": 100.0,
+    "max_logit_diff_vs_fp32": 0.129697
+  },
+  "pooled_aami_metrics": {
+    "n_matched": 67,
+    "total_gt_non_n": 1,
+    "tp": 0,
+    "fn": 1,
+    "tn": 66,
+    "fp": 0,
+    "recall_matched": 0.0,
+    "recall_e2e": 0.0,
+    "specificity_n": 1.0,
+    "precision_non_n": 0.0,
+    "pr_auc": 1.0,
+    "auroc": 1.0,
+    "per_class": {
+      "N": {
+        "n": 66,
+        "correct": 66,
+        "rate": 1.0
+      },
+      "S": {
+        "n": 1,
+        "correct": 0,
+        "rate": 0.0
+      },
+      "S_no232": {
+        "n": 1,
+        "correct": 0,
+        "rate": 0.0
+      }
+    }
+  },
+  "per_record": {
+    "100": {
+      "n_samples": 21600,
+      "elapsed_wall_s": 60.03,
+      "n_beats_py": 69,
+      "n_beats_dev": 69,
+      "exact_r_match": true,
+      "max_rr_err": 4.989386070519686e-06,
+      "crc_err": 0,
+      "drop_uf": 0,
+      "drop_qf": 0,
+      "max_logit_diff_vs_fp32": 0.12969708442687988,
+      "label_agree_vs_fp32_pct": 100.0,
+      "max_logit_diff_vs_ppq": 0.00024819374084472656,
+      "label_agree_vs_ppq_pct": 100.0,
+      "det_se_150ms": 1.0,
+      "det_ppv_150ms": 1.0,
+      "clf_tp": 0,
+      "clf_fn": 1,
+      "clf_tn": 66,
+      "clf_fp": 0
+    }
+  },
+  "latency_summary": [
+    {
+      "stage": "filter_block_360",
+      "median_ms": 4.885,
+      "p95_ms": 4.9116,
+      "max_ms": 4.918,
+      "mean_ms": 4.8868
+    },
+    {
+      "stage": "detector_block_360",
+      "median_ms": 4.562,
+      "p95_ms": 4.6826,
+      "max_ms": 4.735,
+      "mean_ms": 4.5784
+    },
+    {
+      "stage": "window_zscore_block",
+      "median_ms": 0.74,
+      "p95_ms": 1.375,
+      "max_ms": 1.377,
+      "mean_ms": 0.9742
+    },
+    {
+      "stage": "m3_infer_plus_rr_head",
+      "median_ms": 5.124,
+      "p95_ms": 5.125,
+      "max_ms": 5.126,
+      "mean_ms": 5.1142
+    },
+    {
+      "stage": "total_compute_per_beat_block",
+      "median_ms": 15.37,
+      "p95_ms": 16.0082,
+      "max_ms": 16.058,
+      "mean_ms": 15.5536
+    },
+    {
+      "stage": "L1_end_to_end_from_R",
+      "median_ms": 453.086,
+      "p95_ms": 453.717,
+      "max_ms": 453.724,
+      "mean_ms": 453.311
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Detector R Calibration & Evaluation Split (Phase C1)
+# Calibration uses ONLY a subset of train_records (never val or test).
+# Parameters are frozen after calibration/val check; test_records are evaluated once.
+
+calibration_records: [101, 106, 108, 109, 119, 208]
+train_remaining_records: [112, 114, 115, 116, 118, 122, 124, 201, 205, 207, 209, 215]
+val_records: [203, 220, 223, 230]
+test_records: [100, 103, 105, 111, 113, 117, 121, 123,
+               200, 202, 210, 212, 213, 214, 219, 221, 222, 228, 231, 232, 233, 234]
+excluded_paced_records: [102, 104, 107, 217]
+
+evaluation_rules:
+  fs_hz: 360.0
+  primary_tolerance_ms: 150.0     # 54 samples (ANSI/AAMI EC57)
+  secondary_tolerance_ms: 50.0    # 18 samples (tight localization check)
+  start_exclude_samples: 1335     # 3.71 s (filter settling from B5)
+  end_exclude_samples: 720        # 2.00 s (end-of-record boundary)
+  causal_filter_offset_samples: 2 # +2 samples (from B2)
+  aami_beats_only: true

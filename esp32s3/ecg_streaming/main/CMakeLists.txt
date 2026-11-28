@@ -1,0 +1,14 @@
+idf_component_register(
+    SRCS
+        "main.cpp"
+        "../../streaming/sos_filter.c"
+        "../../streaming/rpeak_detector.c"
+        "../../streaming/streaming_windower.c"
+        "../../streaming/rr_tracker.c"
+        "../../streaming/ecg_protocol.c"
+    INCLUDE_DIRS
+        "."
+        "../../streaming"
+    EMBED_FILES
+        "m3_c_w8a16.espdl"
+)

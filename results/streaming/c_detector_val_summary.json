@@ -1,0 +1,120 @@
+{
+  "generated_at": "2026-11-28T21:03:06.137921",
+  "split": "val",
+  "n_records": 4,
+  "records": [
+    203,
+    220,
+    223,
+    230
+  ],
+  "pt_config": {
+    "fs": 360.0,
+    "bp_low_hz": 5.0,
+    "bp_high_hz": 18.0,
+    "bp_order": 2,
+    "mwi_ms": 150.0,
+    "refractory_ms": 200.0,
+    "twave_check_ms": 360.0,
+    "twave_slope_ratio": 0.5,
+    "thr_coeff": 0.25,
+    "searchback_rr_mult": 1.66,
+    "searchback_thr_mult": 0.5,
+    "bp_delay_samples": 15,
+    "refine_half_win": 18,
+    "init_learn_sec": 2.0,
+    "history_len": 384
+  },
+  "pooled_150ms": {
+    "tp": 9785,
+    "fp": 15,
+    "fn": 73,
+    "sensitivity": 0.9925948468249137,
+    "ppv": 0.9984693877551021,
+    "f1": 0.9955234510123105
+  },
+  "pooled_50ms": {
+    "tp": 9768,
+    "fp": 32,
+    "fn": 90,
+    "sensitivity": 0.9908703590992087,
+    "ppv": 0.996734693877551,
+    "f1": 0.9937938752670669
+  },
+  "per_class_sensitivity_150ms": {
+    "N": {
+      "total": 8752,
+      "detected": 8711,
+      "missed_fn": 41,
+      "sensitivity": 0.995315
+    },
+    "S": {
+      "total": 169,
+      "detected": 169,
+      "missed_fn": 0,
+      "sensitivity": 1.0
+    },
+    "V": {
+      "total": 918,
+      "detected": 889,
+      "missed_fn": 29,
+      "sensitivity": 0.96841
+    },
+    "F": {
+      "total": 15,
+      "detected": 15,
+      "missed_fn": 0,
+      "sensitivity": 1.0
+    },
+    "Q": {
+      "total": 4,
+      "detected": 1,
+      "missed_fn": 3,
+      "sensitivity": 0.25
+    }
+  },
+  "jitter_150ms": {
+    "n_matched": 9785,
+    "mean_samp": 0.886765457332652,
+    "std_samp": 2.815399221671105,
+    "median_samp": 1.0,
+    "p5_samp": -2.0,
+    "p95_samp": 2.0,
+    "p95_abs_samp": 4.0,
+    "p99_abs_samp": 13.0,
+    "p95_abs_ms": 11.11111111111111,
+    "pct_within_3samp": 94.81859989780276,
+    "pct_within_5samp": 95.57485947879407,
+    "pct_within_10samp": 96.7807869187532
+  },
+  "detector_latency_150ms": {
+    "median_samp": 63.0,
+    "p95_samp": 71.0,
+    "max_samp": 328,
+    "median_ms": 175.0,
+    "p95_ms": 197.22222222222223,
+    "max_ms": 911.1111111111111,
+    "min_ring_buffer_p95_samples": 365,
+    "min_ring_buffer_max_samples": 647
+  },
+  "hard_records_sens_lt_98_or_ppv_lt_98": [
+    {
+      "record_id": 203,
+      "n_gt": 2972,
+      "tp_150ms": 2902,
+      "fp_150ms": 15,
+      "fn_150ms": 70,
+      "sens_150ms": 0.976447,
+      "ppv_150ms": 0.994858,
+      "f1_150ms": 0.985566,
+      "sens_50ms": 0.9714,
+      "ppv_50ms": 0.989715,
+      "jitter_mean_samp": -0.609,
+      "jitter_std_samp": 3.317,
+      "jitter_p95_abs_samp": 4.0,
+      "pct_within_3samp": 93.28,
+      "lat_median_ms": 158.33,
+      "lat_p95_ms": 197.22
+    }
+  ]
+}

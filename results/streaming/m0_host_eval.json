@@ -1,0 +1,460 @@
+{
+  "generated_at": "2026-11-28T17:56:11.893182",
+  "git_commit": "23c68ec26f641840331e9eabe6550192aea5c612",
+  "environment": {
+    "python": "3.9.17",
+    "torch": "2.8.0+cpu",
+    "numpy": "2.0.2",
+    "scipy": "1.13.1",
+    "sklearn": "1.6.1"
+  },
+  "dataset": {
+    "n_val_beats": 9885,
+    "n_test_beats": 49691
+  },
+  "checkpoints": [
+    {
+      "seed": 42,
+      "pt_path": "checkpoints/cnn1d_binary_dsB_kd_best_seed42.pt",
+      "pt_sha256": "165acc5430485d1afa0cc4ef3deeb0907e26da51c6a1e1fe4e4cfb4a661f6356",
+      "pt_bytes": 400325,
+      "onnx_path": "export/cnn1d_binary_dsB_kd_seed42_fp32.onnx",
+      "onnx_sha256": "52e7a1eb71fe67c493d5716a316e5eb4b847451407216836512a56c57f99336d",
+      "ckpt_epoch": 2,
+      "val_youden_j_th": 0.78
+    },
+    {
+      "seed": 43,
+      "pt_path": "checkpoints/cnn1d_binary_dsB_kd_best_seed43.pt",
+      "pt_sha256": "ac499fedd85cd0e18f91154451799b577cf5ab2df1811647562afce6357419a7",
+      "pt_bytes": 400325,
+      "onnx_path": "export/cnn1d_binary_dsB_kd_seed43_fp32.onnx",
+      "onnx_sha256": "895cbe2c1d161ddab965663c3ac591c48bc8296a35962aaef1f550e1a42332e5",
+      "ckpt_epoch": 6,
+      "val_youden_j_th": 0.74
+    },
+    {
+      "seed": 44,
+      "pt_path": "checkpoints/cnn1d_binary_dsB_kd_best_seed44.pt",
+      "pt_sha256": "df9d518ecf96605d3f8c86d44baaacd05281096fb87696489b04772978c7e138",
+      "pt_bytes": 400325,
+      "onnx_path": "export/cnn1d_binary_dsB_kd_seed44_fp32.onnx",
+      "onnx_sha256": "8d97b363de014560135fe69ccf477d033bd636054f36b04523cd13d142ef4ba7",
+      "ckpt_epoch": 1,
+      "val_youden_j_th": 0.52
+    }
+  ],
+  "per_seed": {
+    "42": {
+      "val_youden_j_threshold": 0.78,
+      "val_youden_j": 0.60781832447026,
+      "val": {
+        "threshold": 0.78,
+        "pr_auc": 0.5061291215369891,
+        "auroc": 0.8633900416228353,
+        "recall_non_n": 0.7965641952983725,
+        "specificity_n": 0.8112541291718874,
+        "precision_non_n": 0.347123719464145,
+        "youden_j": 0.60781832447026,
+        "confusion_matrix": {
+          "TN": 7122,
+          "FP": 1657,
+          "FN": 225,
+          "TP": 881
+        },
+        "subclass_recall": {
+          "S": {
+            "support": 169,
+            "detected_non_n": 31,
+            "recall": 0.1834319526627219
+          },
+          "V": {
+            "support": 918,
+            "detected_non_n": 836,
+            "recall": 0.9106753812636166
+          },
+          "F": {
+            "support": 15,
+            "detected_non_n": 13,
+            "recall": 0.8666666666666667
+          },
+          "Q": {
+            "support": 4,
+            "detected_non_n": 1,
+            "recall": 0.25
+          }
+        }
+      },
+      "test": {
+        "threshold": 0.78,
+        "pr_auc": 0.6724182351812231,
+        "auroc": 0.911675151531756,
+        "recall_non_n": 0.861518708730741,
+        "specificity_n": 0.8511946472569453,
+        "precision_non_n": 0.41640070921985817,
+        "youden_j": 0.7127133559876864,
+        "confusion_matrix": {
+          "TN": 37656,
+          "FP": 6583,
+          "FN": 755,
+          "TP": 4697
+        },
+        "subclass_recall": {
+          "S": {
+            "support": 1837,
+            "detected_non_n": 1421,
+            "recall": 0.773543821448013
+          },
+          "V": {
+            "support": 3220,
+            "detected_non_n": 3027,
+            "recall": 0.9400621118012422
+          },
+          "F": {
+            "support": 388,
+            "detected_non_n": 244,
+            "recall": 0.6288659793814433
+          },
+          "Q": {
+            "support": 7,
+            "detected_non_n": 5,
+            "recall": 0.7142857142857143
+          }
+        }
+      }
+    },
+    "43": {
+      "val_youden_j_threshold": 0.74,
+      "val_youden_j": 0.6298880877781043,
+      "val": {
+        "threshold": 0.74,
+        "pr_auc": 0.4958701378084663,
+        "auroc": 0.8691342174229273,
+        "recall_non_n": 0.8001808318264014,
+        "specificity_n": 0.8297072559517029,
+        "precision_non_n": 0.37184873949579833,
+        "youden_j": 0.6298880877781043,
+        "confusion_matrix": {
+          "TN": 7284,
+          "FP": 1495,
+          "FN": 221,
+          "TP": 885
+        },
+        "subclass_recall": {
+          "S": {
+            "support": 169,
+            "detected_non_n": 35,
+            "recall": 0.20710059171597633
+          },
+          "V": {
+            "support": 918,
+            "detected_non_n": 838,
+            "recall": 0.9128540305010894
+          },
+          "F": {
+            "support": 15,
+            "detected_non_n": 11,
+            "recall": 0.7333333333333333
+          },
+          "Q": {
+            "support": 4,
+            "detected_non_n": 1,
+            "recall": 0.25
+          }
+        }
+      },
+      "test": {
+        "threshold": 0.74,
+        "pr_auc": 0.6976842172436931,
+        "auroc": 0.9128008360244643,
+        "recall_non_n": 0.8345561261922231,
+        "specificity_n": 0.8797441171816722,
+        "precision_non_n": 0.46099290780141844,
+        "youden_j": 0.7143002433738954,
+        "confusion_matrix": {
+          "TN": 38919,
+          "FP": 5320,
+          "FN": 902,
+          "TP": 4550
+        },
+        "subclass_recall": {
+          "S": {
+            "support": 1837,
+            "detected_non_n": 1287,
+            "recall": 0.7005988023952096
+          },
+          "V": {
+            "support": 3220,
+            "detected_non_n": 3032,
+            "recall": 0.9416149068322981
+          },
+          "F": {
+            "support": 388,
+            "detected_non_n": 225,
+            "recall": 0.5798969072164949
+          },
+          "Q": {
+            "support": 7,
+            "detected_non_n": 6,
+            "recall": 0.8571428571428571
+          }
+        }
+      }
+    },
+    "44": {
+      "val_youden_j_threshold": 0.52,
+      "val_youden_j": 0.636209889331911,
+      "val": {
+        "threshold": 0.52,
+        "pr_auc": 0.5231720198245879,
+        "auroc": 0.8709244607435919,
+        "recall_non_n": 0.7929475587703436,
+        "specificity_n": 0.8432623305615674,
+        "precision_non_n": 0.38925876608965826,
+        "youden_j": 0.636209889331911,
+        "confusion_matrix": {
+          "TN": 7403,
+          "FP": 1376,
+          "FN": 229,
+          "TP": 877
+        },
+        "subclass_recall": {
+          "S": {
+            "support": 169,
+            "detected_non_n": 34,
+            "recall": 0.20118343195266272
+          },
+          "V": {
+            "support": 918,
+            "detected_non_n": 827,
+            "recall": 0.900871459694989
+          },
+          "F": {
+            "support": 15,
+            "detected_non_n": 13,
+            "recall": 0.8666666666666667
+          },
+          "Q": {
+            "support": 4,
+            "detected_non_n": 3,
+            "recall": 0.75
+          }
+        }
+      },
+      "test": {
+        "threshold": 0.52,
+        "pr_auc": 0.6628926625374177,
+        "auroc": 0.8985072964654388,
+        "recall_non_n": 0.8219002201027146,
+        "specificity_n": 0.8534098872035987,
+        "precision_non_n": 0.4086266642349079,
+        "youden_j": 0.6753101073063132,
+        "confusion_matrix": {
+          "TN": 37754,
+          "FP": 6485,
+          "FN": 971,
+          "TP": 4481
+        },
+        "subclass_recall": {
+          "S": {
+            "support": 1837,
+            "detected_non_n": 1297,
+            "recall": 0.7060424605334785
+          },
+          "V": {
+            "support": 3220,
+            "detected_non_n": 2963,
+            "recall": 0.9201863354037267
+          },
+          "F": {
+            "support": 388,
+            "detected_non_n": 215,
+            "recall": 0.5541237113402062
+          },
+          "Q": {
+            "support": 7,
+            "detected_non_n": 6,
+            "recall": 0.8571428571428571
+          }
+        }
+      }
+    }
+  },
+  "summary_3seed": {
+    "pr_auc": {
+      "values": [
+        0.6724182351812231,
+        0.6976842172436931,
+        0.6628926625374177
+      ],
+      "mean": 0.677665038320778,
+      "std_ddof0": 0.014680140260657597,
+      "std_ddof1": 0.017979426495549577,
+      "two_std_ddof0": 0.029360280521315195
+    },
+    "auroc": {
+      "values": [
+        0.911675151531756,
+        0.9128008360244643,
+        0.8985072964654388
+      ],
+      "mean": 0.9076610946738864,
+      "std_ddof0": 0.006489006478910534,
+      "std_ddof1": 0.00794737740547247,
+      "two_std_ddof0": 0.012978012957821068
+    },
+    "recall_non_n": {
+      "values": [
+        0.861518708730741,
+        0.8345561261922231,
+        0.8219002201027146
+      ],
+      "mean": 0.8393250183418929,
+      "std_ddof0": 0.01652196335273447,
+      "std_ddof1": 0.020235189881581326,
+      "two_std_ddof0": 0.03304392670546894
+    },
+    "specificity_n": {
+      "values": [
+        0.8511946472569453,
+        0.8797441171816722,
+        0.8534098872035987
+      ],
+      "mean": 0.8614495505474054,
+      "std_ddof0": 0.012967785682401199,
+      "std_ddof1": 0.015882229007826147,
+      "two_std_ddof0": 0.025935571364802398
+    },
+    "subclass_S_recall": {
+      "values": [
+        0.773543821448013,
+        0.7005988023952096,
+        0.7060424605334785
+      ],
+      "mean": 0.7267283614589003,
+      "std_ddof0": 0.033178043180952695,
+      "std_ddof1": 0.04063463822868049,
+      "two_std_ddof0": 0.06635608636190539
+    },
+    "subclass_V_recall": {
+      "values": [
+        0.9400621118012422,
+        0.9416149068322981,
+        0.9201863354037267
+      ],
+      "mean": 0.9339544513457557,
+      "std_ddof0": 0.009756145261559731,
+      "std_ddof1": 0.011948788873646633,
+      "two_std_ddof0": 0.019512290523119463
+    },
+    "subclass_F_recall": {
+      "values": [
+        0.6288659793814433,
+        0.5798969072164949,
+        0.5541237113402062
+      ],
+      "mean": 0.5876288659793815,
+      "std_ddof0": 0.030999344592214265,
+      "std_ddof1": 0.03796628830581501,
+      "two_std_ddof0": 0.06199868918442853
+    },
+    "subclass_Q_recall": {
+      "values": [
+        0.7142857142857143,
+        0.8571428571428571,
+        0.8571428571428571
+      ],
+      "mean": 0.8095238095238094,
+      "std_ddof0": 0.06734350297014735,
+      "std_ddof1": 0.08247860988423221,
+      "two_std_ddof0": 0.1346870059402947
+    }
+  },
+  "host_report_match_checks": {
+    "pr_auc_mean": {
+      "ref": 0.6777,
+      "got": 0.677665,
+      "abs_diff": 3.5e-05,
+      "match": true
+    },
+    "pr_auc_std": {
+      "ref": 0.0147,
+      "got": 0.01468,
+      "abs_diff": 2e-05,
+      "match": true
+    },
+    "auroc_mean": {
+      "ref": 0.9077,
+      "got": 0.907661,
+      "abs_diff": 3.9e-05,
+      "match": true
+    },
+    "auroc_std": {
+      "ref": 0.0065,
+      "got": 0.006489,
+      "abs_diff": 1.1e-05,
+      "match": true
+    },
+    "recall_non_n_mean": {
+      "ref": 0.8393,
+      "got": 0.839325,
+      "abs_diff": 2.5e-05,
+      "match": true
+    },
+    "recall_non_n_std": {
+      "ref": 0.0165,
+      "got": 0.016522,
+      "abs_diff": 2.2e-05,
+      "match": true
+    },
+    "specificity_n_mean": {
+      "ref": 0.8615,
+      "got": 0.86145,
+      "abs_diff": 5e-05,
+      "match": true
+    },
+    "specificity_n_std": {
+      "ref": 0.013,
+      "got": 0.012968,
+      "abs_diff": 3.2e-05,
+      "match": true
+    },
+    "subclass_S_recall_mean": {
+      "ref": 0.7267,
+      "got": 0.726728,
+      "abs_diff": 2.8e-05,
+      "match": true
+    },
+    "subclass_S_recall_std": {
+      "ref": 0.0332,
+      "got": 0.033178,
+      "abs_diff": 2.2e-05,
+      "match": true
+    },
+    "subclass_V_recall_mean": {
+      "ref": 0.934,
+      "got": 0.933954,
+      "abs_diff": 4.6e-05,
+      "match": true
+    },
+    "subclass_V_recall_std": {
+      "ref": 0.0098,
+      "got": 0.009756,
+      "abs_diff": 4.4e-05,
+      "match": true
+    },
+    "subclass_F_recall_mean": {
+      "ref": 0.5876,
+      "got": 0.587629,
+      "abs_diff": 2.9e-05,
+      "match": true
+    },
+    "subclass_F_recall_std": {
+      "ref": 0.031,
+      "got": 0.030999,
+      "abs_diff": 1e-06,
+      "match": true
+    }
+  },
+  "all_checks_passed": true
+}

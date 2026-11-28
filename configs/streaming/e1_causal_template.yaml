@@ -1,0 +1,31 @@
+name: e1_causal_sos_annotation_template
+block_size: 360
+seed: 42
+split: val
+records: null
+
+filter:
+  type: causal_sos
+  lowcut_hz: 0.5
+  highcut_hz: 60.0
+  fs: 360.0
+  order: 4
+  init_mode: step
+
+detector:
+  type: annotation
+  offset_samples: 0
+  aami_only: true
+
+window:
+  before_r: 99
+  after_r: 161
+  zscore_eps: 1.0e-8
+  settle_samples: 0
+  max_lookback: 512
+
+model:
+  checkpoint_path: checkpoints/cnn1d_binary_dsB_kd_best_seed42.pt
+  variant: B
+  num_classes: 2
+  threshold: 0.78

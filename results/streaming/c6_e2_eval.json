@@ -1,0 +1,741 @@
+{
+  "generated_at": "2026-11-28T21:04:12.784154",
+  "e2_dataset_stats": {
+    "n_matched": 49369,
+    "n_detector_fp": 64,
+    "n_detector_fn": 186,
+    "fn_by_class": {
+      "N": 88,
+      "S": 12,
+      "V": 81,
+      "F": 5,
+      "Q": 0
+    }
+  },
+  "models": {
+    "M0": {
+      "e1_paired_summary": {
+        "pr_auc": {
+          "mean": 0.27835110862787743,
+          "std": 0.015896072121119098
+        },
+        "auroc": {
+          "mean": 0.7881631443097167,
+          "std": 0.0025433681922211945
+        },
+        "recall_non_n_matched": {
+          "mean": 0.7402970173468115,
+          "std": 0.05656005644519384
+        },
+        "recall_non_n_e2e": {
+          "mean": 0.7269607843137255,
+          "std": 0.05554114366364443
+        },
+        "specificity_n_matched": {
+          "mean": 0.7057411739765751,
+          "std": 0.016706213320403323
+        },
+        "subclass_S_all": {
+          "mean": 0.5142700329308453,
+          "std": 0.15940466820830618
+        },
+        "subclass_S_no232": {
+          "mean": 0.18209179834462,
+          "std": 0.01970775147284996
+        },
+        "subclass_S_macro_no232": {
+          "mean": 0.26900835421888053,
+          "std": 0.02063298549752492
+        },
+        "s_auroc_no232": {
+          "mean": 0.4149871766946449,
+          "std": 0.028650801635319748
+        },
+        "subclass_V": {
+          "mean": 0.8841320553780618,
+          "std": 0.004444864058511026
+        },
+        "subclass_F": {
+          "mean": 0.6353350739773717,
+          "std": 0.0603102389523774
+        },
+        "detector_fp_classified_non_n": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "e2_summary": {
+        "pr_auc": {
+          "mean": 0.27290126719811886,
+          "std": 0.0038489013160377013
+        },
+        "auroc": {
+          "mean": 0.7833163962661568,
+          "std": 0.012336112393330555
+        },
+        "recall_non_n_matched": {
+          "mean": 0.7097841008361412,
+          "std": 0.08277376272968695
+        },
+        "recall_non_n_e2e": {
+          "mean": 0.6969975490196078,
+          "std": 0.08128261773933597
+        },
+        "specificity_n_matched": {
+          "mean": 0.7086863364147759,
+          "std": 0.018685905458360803
+        },
+        "subclass_S_all": {
+          "mean": 0.42938163190633,
+          "std": 0.23578148465990065
+        },
+        "subclass_S_no232": {
+          "mean": 0.19337848006019565,
+          "std": 0.024335532925201245
+        },
+        "subclass_S_macro_no232": {
+          "mean": 0.2809228156972518,
+          "std": 0.01643774571604418
+        },
+        "s_auroc_no232": {
+          "mean": 0.42325180605015805,
+          "std": 0.028041246913539458
+        },
+        "subclass_V": {
+          "mean": 0.879765708200213,
+          "std": 0.009377720963898325
+        },
+        "subclass_F": {
+          "mean": 0.6492602262837249,
+          "std": 0.04715828436603679
+        },
+        "detector_fp_classified_non_n": {
+          "mean": 51.0,
+          "std": 2.943920288775949
+        }
+      },
+      "e2_per_seed": {
+        "42": {
+          "threshold": 0.78,
+          "pr_auc": 0.2729265481358546,
+          "auroc": 0.8006975583215898,
+          "recall_non_n_matched": 0.8234743541744665,
+          "recall_non_n_e2e": 0.8086397058823529,
+          "specificity_n_matched": 0.6996615713085153,
+          "subclass_S_all": 0.756311745334797,
+          "subclass_S_no232": 0.1873589164785553,
+          "subclass_S_macro_no232": 0.28425851967581284,
+          "s_auroc_no232": 0.39663383707339944,
+          "subclass_V": 0.876038338658147,
+          "subclass_F": 0.7101827676240209,
+          "detector_fp_classified_non_n": 54,
+          "detector_fp_classified_n": 10,
+          "detector_fn_non_n": 98
+        },
+        "43": {
+          "threshold": 0.74,
+          "pr_auc": 0.26817475542568997,
+          "auroc": 0.7759261642967343,
+          "recall_non_n_matched": 0.628790715087982,
+          "recall_non_n_e2e": 0.6174632352941176,
+          "specificity_n_matched": 0.7347082472119382,
+          "subclass_S_all": 0.20911086717892427,
+          "subclass_S_no232": 0.1670428893905192,
+          "subclass_S_macro_no232": 0.25933125834065685,
+          "s_auroc_no232": 0.41110337338040126,
+          "subclass_V": 0.8706070287539937,
+          "subclass_F": 0.6422976501305483,
+          "detector_fp_classified_non_n": 47,
+          "detector_fp_classified_n": 17,
+          "detector_fn_non_n": 98
+        },
+        "44": {
+          "threshold": 0.52,
+          "pr_auc": 0.2776024980328119,
+          "auroc": 0.7733254661801462,
+          "recall_non_n_matched": 0.6770872332459753,
+          "recall_non_n_e2e": 0.664889705882353,
+          "specificity_n_matched": 0.691689190723874,
+          "subclass_S_all": 0.3227222832052689,
+          "subclass_S_no232": 0.22573363431151242,
+          "subclass_S_macro_no232": 0.2991786690752856,
+          "s_auroc_no232": 0.46201820769667357,
+          "subclass_V": 0.8926517571884984,
+          "subclass_F": 0.5953002610966057,
+          "detector_fp_classified_non_n": 52,
+          "detector_fp_classified_n": 12,
+          "detector_fn_non_n": 98
+        }
+      },
+      "bootstrap_E2_minus_E1": {
+        "pr_auc": {
+          "mean_delta": -0.004973743434443705,
+          "ci95_low": -0.02273566920459544,
+          "ci95_high": 0.010812011875671509,
+          "excludes_zero": false
+        },
+        "auroc": {
+          "mean_delta": -0.004328684469969305,
+          "ci95_low": -0.016517249789691716,
+          "ci95_high": 0.00578885700736935,
+          "excludes_zero": false
+        },
+        "recall_non_n": {
+          "mean_delta": -0.027397419082337435,
+          "ci95_low": -0.07513066450048181,
+          "ci95_high": 0.004911964913934958,
+          "excludes_zero": false
+        },
+        "specificity_n": {
+          "mean_delta": 0.0031030573696510457,
+          "ci95_low": -0.001501971328070136,
+          "ci95_high": 0.009222029973403325,
+          "excludes_zero": false
+        }
+      }
+    },
+    "M1_KD": {
+      "e1_paired_summary": {
+        "pr_auc": {
+          "mean": 0.4846522800490127,
+          "std": 0.06201835405540094
+        },
+        "auroc": {
+          "mean": 0.8573055102094344,
+          "std": 0.017548076263918754
+        },
+        "recall_non_n_matched": {
+          "mean": 0.8529264944465244,
+          "std": 0.03471707052900434
+        },
+        "recall_non_n_e2e": {
+          "mean": 0.8375612745098039,
+          "std": 0.03409165271432742
+        },
+        "specificity_n_matched": {
+          "mean": 0.7019631892550784,
+          "std": 0.04597390845399714
+        },
+        "subclass_S_all": {
+          "mean": 0.690450054884742,
+          "std": 0.07733232237328003
+        },
+        "subclass_S_no232": {
+          "mean": 0.24680210684725357,
+          "std": 0.0295089112883786
+        },
+        "subclass_S_macro_no232": {
+          "mean": 0.34073891167312215,
+          "std": 0.04262553430297121
+        },
+        "s_auroc_no232": {
+          "mean": 0.5073730513465118,
+          "std": 0.017267516205365336
+        },
+        "subclass_V": {
+          "mean": 0.9526091586794463,
+          "std": 0.013444706284247118
+        },
+        "subclass_F": {
+          "mean": 0.8085291557876415,
+          "std": 0.0438110111354333
+        },
+        "detector_fp_classified_non_n": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "e2_summary": {
+        "pr_auc": {
+          "mean": 0.4842209506821627,
+          "std": 0.06618333543947506
+        },
+        "auroc": {
+          "mean": 0.8570164119449625,
+          "std": 0.016963374648411526
+        },
+        "recall_non_n_matched": {
+          "mean": 0.8440658929239984,
+          "std": 0.03653181046118709
+        },
+        "recall_non_n_e2e": {
+          "mean": 0.828860294117647,
+          "std": 0.03587370064037894
+        },
+        "specificity_n_matched": {
+          "mean": 0.707717234121486,
+          "std": 0.048643360770765996
+        },
+        "subclass_S_all": {
+          "mean": 0.6589828027808269,
+          "std": 0.0891966651846385
+        },
+        "subclass_S_no232": {
+          "mean": 0.2422874341610233,
+          "std": 0.031620619096238804
+        },
+        "subclass_S_macro_no232": {
+          "mean": 0.33929285877030235,
+          "std": 0.04225820855639077
+        },
+        "s_auroc_no232": {
+          "mean": 0.5060434752390606,
+          "std": 0.017424451482500034
+        },
+        "subclass_V": {
+          "mean": 0.9537806176783813,
+          "std": 0.013085614389816128
+        },
+        "subclass_F": {
+          "mean": 0.825065274151436,
+          "std": 0.03642898091637311
+        },
+        "detector_fp_classified_non_n": {
+          "mean": 55.0,
+          "std": 1.4142135623730951
+        }
+      },
+      "e2_per_seed": {
+        "42": {
+          "threshold": 0.37,
+          "pr_auc": 0.5041896268930706,
+          "auroc": 0.8619021089786494,
+          "recall_non_n_matched": 0.8940471733433171,
+          "recall_non_n_e2e": 0.8779411764705882,
+          "specificity_n_matched": 0.6534399345855952,
+          "subclass_S_all": 0.7694840834248079,
+          "subclass_S_no232": 0.27765237020316025,
+          "subclass_S_macro_no232": 0.3950240129544641,
+          "s_auroc_no232": 0.4816801091054522,
+          "subclass_V": 0.9690095846645368,
+          "subclass_F": 0.8720626631853786,
+          "detector_fp_classified_non_n": 56,
+          "detector_fp_classified_n": 8,
+          "detector_fn_non_n": 98
+        },
+        "43": {
+          "threshold": 0.63,
+          "pr_auc": 0.39504513694562177,
+          "auroc": 0.8342331703010228,
+          "recall_non_n_matched": 0.8304005990265818,
+          "recall_non_n_e2e": 0.8154411764705882,
+          "specificity_n_matched": 0.6982533445385786,
+          "subclass_S_all": 0.6564215148188803,
+          "subclass_S_no232": 0.24830699774266365,
+          "subclass_S_macro_no232": 0.3301131888161963,
+          "s_auroc_no232": 0.5150256181547168,
+          "subclass_V": 0.9370607028753993,
+          "subclass_F": 0.783289817232376,
+          "detector_fp_classified_non_n": 56,
+          "detector_fp_classified_n": 8,
+          "detector_fn_non_n": 98
+        },
+        "44": {
+          "threshold": 0.7,
+          "pr_auc": 0.5534280882077959,
+          "auroc": 0.8749139565552153,
+          "recall_non_n_matched": 0.8077499064020965,
+          "recall_non_n_e2e": 0.7931985294117647,
+          "specificity_n_matched": 0.7714584232402844,
+          "subclass_S_all": 0.5510428100987925,
+          "subclass_S_no232": 0.20090293453724606,
+          "subclass_S_macro_no232": 0.2927413745402466,
+          "s_auroc_no232": 0.5214246984570126,
+          "subclass_V": 0.9552715654952076,
+          "subclass_F": 0.8198433420365535,
+          "detector_fp_classified_non_n": 53,
+          "detector_fp_classified_n": 11,
+          "detector_fn_non_n": 98
+        }
+      },
+      "bootstrap_E2_minus_E1": {
+        "pr_auc": {
+          "mean_delta": -0.0004975624700184306,
+          "ci95_low": -0.014875899587014138,
+          "ci95_high": 0.01262692459142432,
+          "excludes_zero": false
+        },
+        "auroc": {
+          "mean_delta": -1.3839515485487564e-05,
+          "ci95_low": -0.004365803917014487,
+          "ci95_high": 0.003460852065165916,
+          "excludes_zero": false
+        },
+        "recall_non_n": {
+          "mean_delta": -0.00769140270864051,
+          "ci95_low": -0.024266957391228982,
+          "ci95_high": 0.003776004518403986,
+          "excludes_zero": false
+        },
+        "specificity_n": {
+          "mean_delta": 0.005758878307252313,
+          "ci95_low": 0.0015097218962367173,
+          "ci95_high": 0.010362529462161143,
+          "excludes_zero": true
+        }
+      }
+    },
+    "M1_noKD": {
+      "e1_paired_summary": {
+        "pr_auc": {
+          "mean": 0.6407670052065718,
+          "std": 0.06967895474521847
+        },
+        "auroc": {
+          "mean": 0.909483603527487,
+          "std": 0.018121946295813013
+        },
+        "recall_non_n_matched": {
+          "mean": 0.8440658929239985,
+          "std": 0.060015454454156104
+        },
+        "recall_non_n_e2e": {
+          "mean": 0.828860294117647,
+          "std": 0.05893429369376874
+        },
+        "specificity_n_matched": {
+          "mean": 0.8191488556264716,
+          "std": 0.07371271100657098
+        },
+        "subclass_S_all": {
+          "mean": 0.6807537504573729,
+          "std": 0.13424253908612388
+        },
+        "subclass_S_no232": {
+          "mean": 0.30323551542513166,
+          "std": 0.07313057525849698
+        },
+        "subclass_S_macro_no232": {
+          "mean": 0.2440281873514956,
+          "std": 0.10599495898507222
+        },
+        "s_auroc_no232": {
+          "mean": 0.6634111285698691,
+          "std": 0.011417997407978903
+        },
+        "subclass_V": {
+          "mean": 0.9383386581469649,
+          "std": 0.01834952719355898
+        },
+        "subclass_F": {
+          "mean": 0.8520452567449955,
+          "std": 0.07148306074284097
+        },
+        "detector_fp_classified_non_n": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "e2_summary": {
+        "pr_auc": {
+          "mean": 0.654242712695739,
+          "std": 0.07613557842842131
+        },
+        "auroc": {
+          "mean": 0.9111937854206529,
+          "std": 0.020431572928583545
+        },
+        "recall_non_n_matched": {
+          "mean": 0.846561837014851,
+          "std": 0.052474145297364876
+        },
+        "recall_non_n_e2e": {
+          "mean": 0.8313112745098038,
+          "std": 0.051528839003405005
+        },
+        "specificity_n_matched": {
+          "mean": 0.8217911735980193,
+          "std": 0.07258278535100783
+        },
+        "subclass_S_all": {
+          "mean": 0.6856933772411269,
+          "std": 0.11559229932426732
+        },
+        "subclass_S_no232": {
+          "mean": 0.3062452972159518,
+          "std": 0.07514666319787146
+        },
+        "subclass_S_macro_no232": {
+          "mean": 0.2444363506168017,
+          "std": 0.11485686767212117
+        },
+        "s_auroc_no232": {
+          "mean": 0.6634149227023123,
+          "std": 0.007680020052006292
+        },
+        "subclass_V": {
+          "mean": 0.9394036208732696,
+          "std": 0.017351377271290675
+        },
+        "subclass_F": {
+          "mean": 0.8546562228024369,
+          "std": 0.07052294022587605
+        },
+        "detector_fp_classified_non_n": {
+          "mean": 40.333333333333336,
+          "std": 9.392668535736913
+        }
+      },
+      "e2_per_seed": {
+        "42": {
+          "threshold": 0.98,
+          "pr_auc": 0.650542057889899,
+          "auroc": 0.9171629450996244,
+          "recall_non_n_matched": 0.7723698989142643,
+          "recall_non_n_e2e": 0.7584558823529411,
+          "specificity_n_matched": 0.8919753787448611,
+          "subclass_S_all": 0.5241492864983535,
+          "subclass_S_no232": 0.23024830699774265,
+          "subclass_S_macro_no232": 0.14168969501676268,
+          "s_auroc_no232": 0.6726137968107558,
+          "subclass_V": 0.917891373801917,
+          "subclass_F": 0.7650130548302873,
+          "detector_fp_classified_non_n": 29,
+          "detector_fp_classified_n": 35,
+          "detector_fn_non_n": 98
+        },
+        "43": {
+          "threshold": 0.85,
+          "pr_auc": 0.5629014722427019,
+          "auroc": 0.8837255251378751,
+          "recall_non_n_matched": 0.8850617746162486,
+          "recall_non_n_e2e": 0.8691176470588236,
+          "specificity_n_matched": 0.7218297862675177,
+          "subclass_S_all": 0.7447859495060373,
+          "subclass_S_no232": 0.40857787810383744,
+          "subclass_S_macro_no232": 0.404761473488917,
+          "s_auroc_no232": 0.6538145259050429,
+          "subclass_V": 0.9603833865814696,
+          "subclass_F": 0.9373368146214099,
+          "detector_fp_classified_non_n": 52,
+          "detector_fp_classified_n": 12,
+          "detector_fn_non_n": 98
+        },
+        "44": {
+          "threshold": 0.92,
+          "pr_auc": 0.749284607954616,
+          "auroc": 0.9326928860244594,
+          "recall_non_n_matched": 0.8822538375140397,
+          "recall_non_n_e2e": 0.866360294117647,
+          "specificity_n_matched": 0.8515683557816794,
+          "subclass_S_all": 0.7881448957189902,
+          "subclass_S_no232": 0.2799097065462754,
+          "subclass_S_macro_no232": 0.18685788334472545,
+          "s_auroc_no232": 0.663816445391138,
+          "subclass_V": 0.9399361022364218,
+          "subclass_F": 0.8616187989556136,
+          "detector_fp_classified_non_n": 40,
+          "detector_fp_classified_n": 24,
+          "detector_fn_non_n": 98
+        }
+      },
+      "bootstrap_E2_minus_E1": {
+        "pr_auc": {
+          "mean_delta": 0.011802210446796291,
+          "ci95_low": -0.006687762333835684,
+          "ci95_high": 0.03169238322877005,
+          "excludes_zero": false
+        },
+        "auroc": {
+          "mean_delta": 0.001831311146153245,
+          "ci95_low": -0.002008883764664115,
+          "ci95_high": 0.006311093691050148,
+          "excludes_zero": false
+        },
+        "recall_non_n": {
+          "mean_delta": 0.002331813303208947,
+          "ci95_low": -0.0005465908480063396,
+          "ci95_high": 0.00464536045823415,
+          "excludes_zero": false
+        },
+        "specificity_n": {
+          "mean_delta": 0.0025776891818798885,
+          "ci95_low": 0.0008490220237213038,
+          "ci95_high": 0.004609635824440964,
+          "excludes_zero": true
+        }
+      }
+    },
+    "M3_RR": {
+      "e1_paired_summary": {
+        "pr_auc": {
+          "mean": 0.7560770474073658,
+          "std": 0.01170421559650944
+        },
+        "auroc": {
+          "mean": 0.9404888782736479,
+          "std": 0.005383268608506814
+        },
+        "recall_non_n_matched": {
+          "mean": 0.9236241108199176,
+          "std": 0.017983142936986166
+        },
+        "recall_non_n_e2e": {
+          "mean": 0.906985294117647,
+          "std": 0.01765918190613604
+        },
+        "specificity_n_matched": {
+          "mean": 0.792861955920988,
+          "std": 0.015487600450517482
+        },
+        "subclass_S_all": {
+          "mean": 0.8397365532381998,
+          "std": 0.03662365797961101
+        },
+        "subclass_S_no232": {
+          "mean": 0.562076749435666,
+          "std": 0.030172968631698164
+        },
+        "subclass_S_macro_no232": {
+          "mean": 0.5201169482146926,
+          "std": 0.01956449207923909
+        },
+        "s_auroc_no232": {
+          "mean": 0.7614100772502611,
+          "std": 0.0038402550300157363
+        },
+        "subclass_V": {
+          "mean": 0.9738019169329073,
+          "std": 0.004615111539940445
+        },
+        "subclass_F": {
+          "mean": 0.9155787641427328,
+          "std": 0.04964651243499274
+        },
+        "detector_fp_classified_non_n": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "e2_summary": {
+        "pr_auc": {
+          "mean": 0.7614653745987569,
+          "std": 0.015366635816409875
+        },
+        "auroc": {
+          "mean": 0.9385372803876963,
+          "std": 0.007290165720641576
+        },
+        "recall_non_n_matched": {
+          "mean": 0.9163858729564458,
+          "std": 0.01962989019497219
+        },
+        "recall_non_n_e2e": {
+          "mean": 0.8998774509803922,
+          "std": 0.019276263496606907
+        },
+        "specificity_n_matched": {
+          "mean": 0.7933692204026318,
+          "std": 0.014312288996825765
+        },
+        "subclass_S_all": {
+          "mean": 0.8477863154043176,
+          "std": 0.042660507151901214
+        },
+        "subclass_S_no232": {
+          "mean": 0.5590669676448458,
+          "std": 0.03063848468247153
+        },
+        "subclass_S_macro_no232": {
+          "mean": 0.5261426645618376,
+          "std": 0.02638848352157023
+        },
+        "s_auroc_no232": {
+          "mean": 0.7591637093991181,
+          "std": 0.007952220340009362
+        },
+        "subclass_V": {
+          "mean": 0.9565495207667731,
+          "std": 0.004141048369589687
+        },
+        "subclass_F": {
+          "mean": 0.9173194081810271,
+          "std": 0.04642986481583686
+        },
+        "detector_fp_classified_non_n": {
+          "mean": 57.0,
+          "std": 1.632993161855452
+        }
+      },
+      "e2_per_seed": {
+        "42": {
+          "threshold": 0.73,
+          "pr_auc": 0.7664712616172997,
+          "auroc": 0.9416239143338381,
+          "recall_non_n_matched": 0.9243728940471734,
+          "recall_non_n_e2e": 0.9077205882352941,
+          "specificity_n_matched": 0.7911281713493993,
+          "subclass_S_all": 0.8644346871569704,
+          "subclass_S_no232": 0.5643340857787811,
+          "subclass_S_macro_no232": 0.5058584366761059,
+          "s_auroc_no232": 0.7513432522303032,
+          "subclass_V": 0.954632587859425,
+          "subclass_F": 0.9634464751958225,
+          "detector_fp_classified_non_n": 59,
+          "detector_fp_classified_n": 5,
+          "detector_fn_non_n": 98
+        },
+        "43": {
+          "threshold": 0.85,
+          "pr_auc": 0.7406483363578465,
+          "auroc": 0.9284749087420975,
+          "recall_non_n_matched": 0.8893672781729689,
+          "recall_non_n_e2e": 0.8733455882352941,
+          "specificity_n_matched": 0.811910872873464,
+          "subclass_S_all": 0.7892425905598244,
+          "subclass_S_no232": 0.5191873589164786,
+          "subclass_S_macro_no232": 0.509156552094522,
+          "s_auroc_no232": 0.7560748630619993,
+          "subclass_V": 0.9527156549520767,
+          "subclass_F": 0.8537859007832899,
+          "detector_fp_classified_non_n": 55,
+          "detector_fp_classified_n": 9,
+          "detector_fn_non_n": 98
+        },
+        "44": {
+          "threshold": 0.72,
+          "pr_auc": 0.7772765258211244,
+          "auroc": 0.9455130180871534,
+          "recall_non_n_matched": 0.935417446649195,
+          "recall_non_n_e2e": 0.9185661764705882,
+          "specificity_n_matched": 0.7770686169850319,
+          "subclass_S_all": 0.889681668496158,
+          "subclass_S_no232": 0.5936794582392777,
+          "subclass_S_macro_no232": 0.5634130049148846,
+          "s_auroc_no232": 0.7700730129050517,
+          "subclass_V": 0.9623003194888179,
+          "subclass_F": 0.9347258485639687,
+          "detector_fp_classified_non_n": 57,
+          "detector_fp_classified_n": 7,
+          "detector_fn_non_n": 98
+        }
+      },
+      "bootstrap_E2_minus_E1": {
+        "pr_auc": {
+          "mean_delta": 0.0025807897066255614,
+          "ci95_low": -0.02851755131482,
+          "ci95_high": 0.02998632578979817,
+          "excludes_zero": false
+        },
+        "auroc": {
+          "mean_delta": -0.0027792322490267194,
+          "ci95_low": -0.021975244423134737,
+          "ci95_high": 0.009273082388357471,
+          "excludes_zero": false
+        },
+        "recall_non_n": {
+          "mean_delta": -0.008244020142545605,
+          "ci95_low": -0.040527066632985914,
+          "ci95_high": 0.005619112120565625,
+          "excludes_zero": false
+        },
+        "specificity_n": {
+          "mean_delta": 0.0005381259972270394,
+          "ci95_low": -0.003172862389542703,
+          "ci95_high": 0.003795854086005716,
+          "excludes_zero": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,116 @@
+
+=== m3_b_int16: Full INT16 (w16a16) ===
+[22:40:23] ConvTranspose Decomposition Pass Running ... Finished.
+[22:40:23] PPQ Quantization Fusion Pass Running ...       Finished.
+[22:40:23] PPQ Quantize Simplify Pass Running ...         Finished.
+[22:40:23] PPQ Parameter Quantization Pass Running ...    Finished.
+[22:40:23] PPQ Runtime Calibration Pass Running ...       Finished.
+[22:40:24] PPQ Quantization Alignment Pass Running ...    Finished.
+[22:40:24] PPQ Passive Parameter Quantization Running ... Finished.
+[22:40:24] ESPDL LUT Fusion Pass Running ...              Finished.
+--------- Network Snapshot ---------
+Num of Op:                    [20]
+Num of Quantized Op:          [20]
+Num of Variable:              [37]
+Num of Quantized Var:         [37]
+------- Quantization Snapshot ------
+Num of Quant Config:          [56]
+ACTIVATED:                    [18]
+OVERLAPPED:                   [30]
+PASSIVE:                      [8]
+Network Quantization Finished.
+Layer                       | NOISE:SIGNAL POWER RATIO 
+/features/features.13/Conv: | ██████████████████   | 0.000%
+/features/features.15/Conv: | ██████████████████   | 0.000%
+/features/features.10/Conv: | ████████             | 0.000%
+/features/features.8/Conv:  | ████████             | 0.000%
+/classifier/Gemm:           | ███████              | 0.000%
+/features/features.5/Conv:  | ██                   | 0.000%
+/features/features.3/Conv:  | █                    | 0.000%
+/features/features.0/Conv:  |                      | 0.000%
+Layer                       | NOISE:SIGNAL POWER RATIO 
+/features/features.0/Conv:  | ███████████          | 0.000%
+/features/features.8/Conv:  | ███████              | 0.000%
+/features/features.13/Conv: | █                    | 0.000%
+/features/features.5/Conv:  | █                    | 0.000%
+/features/features.3/Conv:  | █                    | 0.000%
+/features/features.10/Conv: |                      | 0.000%
+/classifier/Gemm:           |                      | 0.000%
+/features/features.15/Conv: |                      | 0.000%
+
+=== m3_c_w8a16: 8-bit Weights + 16-bit Activations (w8a16) ===
+[22:40:33] ConvTranspose Decomposition Pass Running ... Finished.
+[22:40:33] PPQ Quantization Fusion Pass Running ...       Finished.
+[22:40:33] PPQ Quantize Simplify Pass Running ...         Finished.
+[22:40:33] PPQ Parameter Quantization Pass Running ...    Finished.
+[22:40:33] PPQ Runtime Calibration Pass Running ...       Finished.
+[22:40:34] PPQ Quantization Alignment Pass Running ...    Finished.
+[22:40:34] PPQ Passive Parameter Quantization Running ... Finished.
+[22:40:34] ESPDL LUT Fusion Pass Running ...              Finished.
+--------- Network Snapshot ---------
+Num of Op:                    [20]
+Num of Quantized Op:          [20]
+Num of Variable:              [37]
+Num of Quantized Var:         [37]
+------- Quantization Snapshot ------
+Num of Quant Config:          [56]
+ACTIVATED:                    [18]
+OVERLAPPED:                   [30]
+PASSIVE:                      [8]
+Network Quantization Finished.
+Layer                       | NOISE:SIGNAL POWER RATIO 
+/classifier/Gemm:           | ████████████████████ | 0.380%
+/features/features.13/Conv: | ███████████████████  | 0.357%
+/features/features.15/Conv: | ████████████████     | 0.316%
+/features/features.10/Conv: | ████████████         | 0.252%
+/features/features.8/Conv:  | ███████████          | 0.240%
+/features/features.5/Conv:  | █████                | 0.142%
+/features/features.3/Conv:  | █                    | 0.084%
+/features/features.0/Conv:  |                      | 0.064%
+Layer                       | NOISE:SIGNAL POWER RATIO 
+/features/features.0/Conv:  | ████████████████████ | 0.354%
+/features/features.5/Conv:  | ████████             | 0.133%
+/features/features.10/Conv: | ██                   | 0.033%
+/classifier/Gemm:           |                      | 0.001%
+/features/features.15/Conv: |                      | 0.000%
+/features/features.8/Conv:  |                      | 0.000%
+/features/features.13/Conv: |                      | 0.000%
+/features/features.3/Conv:  |                      | 0.000%
+
+=== m3_c3: Mixed INT16 (Stem+Gemm) + INT8 (DS blocks) ===
+[22:40:43] ConvTranspose Decomposition Pass Running ... Finished.
+[22:40:43] PPQ Quantization Fusion Pass Running ...       Finished.
+[22:40:43] PPQ Quantize Simplify Pass Running ...         Finished.
+[22:40:43] PPQ Parameter Quantization Pass Running ...    Finished.
+[22:40:43] PPQ Runtime Calibration Pass Running ...       Finished.
+[22:40:44] PPQ Quantization Alignment Pass Running ...    Finished.
+[22:40:44] PPQ Passive Parameter Quantization Running ... Finished.
+--------- Network Snapshot ---------
+Num of Op:                    [20]
+Num of Quantized Op:          [20]
+Num of Variable:              [37]
+Num of Quantized Var:         [37]
+------- Quantization Snapshot ------
+Num of Quant Config:          [56]
+ACTIVATED:                    [20]
+OVERLAPPED:                   [28]
+PASSIVE:                      [8]
+Network Quantization Finished.
+Layer                       | NOISE:SIGNAL POWER RATIO 
+/features/features.13/Conv: | ████████████████████ | 8.268%
+/features/features.15/Conv: | █████████████████    | 7.138%
+/features/features.10/Conv: | ████████████████     | 6.820%
+/features/features.8/Conv:  | ███████████████      | 6.094%
+/classifier/Gemm:           | ███████████████      | 6.086%
+/features/features.5/Conv:  | ████████████         | 5.117%
+/features/features.3/Conv:  |                      | 0.126%
+/features/features.0/Conv:  |                      | 0.000%
+Layer                       | NOISE:SIGNAL POWER RATIO 
+/features/features.3/Conv:  | ████████████████████ | 0.988%
+/features/features.13/Conv: | █████                | 0.234%
+/features/features.8/Conv:  | ███                  | 0.150%
+/features/features.5/Conv:  | ███                  | 0.136%
+/features/features.10/Conv: | █                    | 0.032%
+/features/features.15/Conv: |                      | 0.000%
+/features/features.0/Conv:  |                      | 0.000%
+/classifier/Gemm:           |                      | 0.000%

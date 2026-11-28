@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-11-28T22:39:53.979546",
+  "compiler": "C:\\msys64\\ucrt64\\bin\\gcc.EXE",
+  "records": {
+    "100": {
+      "n_beats_py": 2269,
+      "n_beats_c": 2269,
+      "exact_r_match": true,
+      "max_abs_window_err": 4.76837158203125e-07,
+      "max_abs_rr_err": 1.1102230246251565e-16,
+      "c_stdout": "beats=2269 dropped_underflow=0 dropped_queue_full=0",
+      "pass": true
+    },
+    "222": {
+      "n_beats_py": 2471,
+      "n_beats_c": 2471,
+      "exact_r_match": true,
+      "max_abs_window_err": 6.258487701416016e-07,
+      "max_abs_rr_err": 2.220446049250313e-16,
+      "c_stdout": "beats=2471 dropped_underflow=0 dropped_queue_full=0",
+      "pass": true
+    },
+    "232": {
+      "n_beats_py": 1781,
+      "n_beats_c": 1781,
+      "exact_r_match": true,
+      "max_abs_window_err": 4.76837158203125e-07,
+      "max_abs_rr_err": 0.0,
+      "c_stdout": "beats=1781 dropped_underflow=0 dropped_queue_full=0",
+      "pass": true
+    }
+  },
+  "protocol_test": {
+    "stdout": "PROTO_TEST=PASS frames_ok=1 crc_err=1",
+    "pass": true
+  },
+  "stress_200bpm": {
+    "expected_beats_after_2s": 91,
+    "detected_emitted_beats": 91,
+    "strictly_increasing_order": true,
+    "c_stdout": "beats=91 dropped_underflow=0 dropped_queue_full=0",
+    "pass": true
+  },
+  "all_gate_s3_passed": true
+}

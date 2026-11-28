@@ -1,0 +1,92 @@
+{
+  "generated_at": "2026-11-28T22:49:29.262155",
+  "mode": "dry_run_sim",
+  "n_total_beats": 150,
+  "stress_200bpm": {
+    "expected_beats": 91,
+    "emitted_beats": 91,
+    "dropped_underflow": 0,
+    "dropped_queue_full": 0,
+    "pass": true
+  },
+  "per_record": {
+    "100": {
+      "n_samples": 21600,
+      "elapsed_wall_s": 0.07,
+      "n_beats_py": 69,
+      "n_beats_dev": 69,
+      "exact_r_match": true,
+      "max_rr_err": 4.989386070519686e-06,
+      "crc_err": 0,
+      "drop_uf": 0,
+      "drop_qf": 0,
+      "det_se_150ms": 1.0,
+      "det_ppv_150ms": 1.0,
+      "clf_tp": 1,
+      "clf_fn": 0,
+      "clf_tn": 66,
+      "clf_fp": 0
+    },
+    "200": {
+      "n_samples": 21600,
+      "elapsed_wall_s": 0.08,
+      "n_beats_py": 81,
+      "n_beats_dev": 81,
+      "exact_r_match": true,
+      "max_rr_err": 4.984438419342041e-06,
+      "crc_err": 0,
+      "drop_uf": 0,
+      "drop_qf": 0,
+      "det_se_150ms": 1.0,
+      "det_ppv_150ms": 1.0,
+      "clf_tp": 28,
+      "clf_fn": 1,
+      "clf_tn": 39,
+      "clf_fp": 10
+    }
+  },
+  "latency_summary": [
+    {
+      "stage": "filter_block_360",
+      "median_ms": 0.0,
+      "p95_ms": 0.0,
+      "max_ms": 0.0,
+      "mean_ms": 0.0
+    },
+    {
+      "stage": "detector_block_360",
+      "median_ms": 0.0,
+      "p95_ms": 0.0,
+      "max_ms": 0.0,
+      "mean_ms": 0.0
+    },
+    {
+      "stage": "window_zscore_block",
+      "median_ms": 0.0,
+      "p95_ms": 0.0,
+      "max_ms": 1.0,
+      "mean_ms": 0.0067
+    },
+    {
+      "stage": "m3_infer_plus_rr_head",
+      "median_ms": 0.1,
+      "p95_ms": 0.1,
+      "max_ms": 0.1,
+      "mean_ms": 0.1
+    },
+    {
+      "stage": "total_compute_per_beat_block",
+      "median_ms": 0.1,
+      "p95_ms": 0.1,
+      "max_ms": 1.1,
+      "mean_ms": 0.1067
+    },
+    {
+      "stage": "L1_end_to_end_from_R",
+      "median_ms": 447.322,
+      "p95_ms": 447.322,
+      "max_ms": 448.322,
+      "mean_ms": 447.329
+    }
+  ]
+}

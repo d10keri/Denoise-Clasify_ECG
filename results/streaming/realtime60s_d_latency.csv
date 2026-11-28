@@ -1,0 +1,7 @@
+stage,median_ms,p95_ms,max_ms,mean_ms
+filter_block_360,4.885,4.9116,4.918,4.8868
+detector_block_360,4.562,4.6826,4.735,4.5784
+window_zscore_block,0.74,1.375,1.377,0.9742
+m3_infer_plus_rr_head,5.124,5.125,5.126,5.1142
+total_compute_per_beat_block,15.37,16.0082,16.058,15.5536
+L1_end_to_end_from_R,453.086,453.717,453.724,453.311

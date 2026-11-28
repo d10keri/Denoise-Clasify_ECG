@@ -1,0 +1,81 @@
+Executing action: size
+Running ninja in directory 'C:\d2l-en\Denoise_Classify ECG\Denoise-Clasify_ECG\esp32s3\ecg_streaming\build'
+Executing "ninja all"...
+[1/4] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\d2l-en\Denoise_Classify ECG\Denoise-Clasify_ECG\esp32s3\ecg_streaming\build\esp-idf\esptool_py" && C:\Users\vietc\ESP_SDK\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:/Users/vietc/ESP_SDK/Espressif/frameworks/esp-idf-v5.5.2/components/partition_table/check_sizes.py --offset 0x8000 partition --type app "C:/d2l-en/Denoise_Classify ECG/Denoise-Clasify_ECG/esp32s3/ecg_streaming/build/partition_table/partition-table.bin" "C:/d2l-en/Denoise_Classify ECG/Denoise-Clasify_ECG/esp32s3/ecg_streaming/build/ecg_streaming.bin""
+
+ecg_streaming.bin binary size 0x14e0d0 bytes. Smallest app partition is 0x200000 bytes. 0xb1f30 bytes (35%) free.
+
+
+[2/4] Performing build step for 'bootloader'
+
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\d2l-en\Denoise_Classify ECG\Denoise-Clasify_ECG\esp32s3\ecg_streaming\build\bootloader\esp-idf\esptool_py" && C:\Users\vietc\ESP_SDK\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:/Users/vietc/ESP_SDK/Espressif/frameworks/esp-idf-v5.5.2/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 "C:/d2l-en/Denoise_Classify ECG/Denoise-Clasify_ECG/esp32s3/ecg_streaming/build/bootloader/bootloader.bin""
+
+Bootloader binary size 0x5250 bytes. 0x2db0 bytes (36%) free.
+
+
+
+[3/4] No install step for 'bootloader'
+
+[4/4] Completed 'bootloader'
+
+Running ninja in directory 'C:\d2l-en\Denoise_Classify ECG\Denoise-Clasify_ECG\esp32s3\ecg_streaming\build'
+Executing "ninja size"...
+[0/1] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\d2l-en\Denoise_Classify ECG\Denoise-Clasify_ECG\esp32s3\ecg_streaming\build" && C:\Users\vietc\ESP_SDK\Espressif\tools\cmake\3.30.2\bin\cmake.exe -D IDF_SIZE_TOOL=C:/Users/vietc/ESP_SDK/Espressif/python_env/idf5.5_py3.11_env/Scripts/python.exe;-m;esp_idf_size -D "MAP_FILE=C:/d2l-en/Denoise_Classify ECG/Denoise-Clasify_ECG/esp32s3/ecg_streaming/build/ecg_streaming.map" -D OUTPUT_JSON= -P C:/Users/vietc/ESP_SDK/Espressif/frameworks/esp-idf-v5.5.2/tools/cmake/run_size_tool.cmake"
+
+                           Memory Type Usage Summary                            
+
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+
+Γöé Memory            Γöé              Γöé          Γöé                Γöé               Γöé
+
+Γöé Type/Section      Γöé Used [bytes] Γöé Used [%] Γöé Remain [bytes] Γöé Total [bytes] Γöé
+
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+
+Γöé Flash Code        Γöé      1108272 Γöé          Γöé                Γöé               Γöé
+
+Γöé    .text          Γöé      1108272 Γöé          Γöé                Γöé               Γöé
+
+Γöé Flash Data        Γöé       178636 Γöé          Γöé                Γöé               Γöé
+
+Γöé    .rodata        Γöé       178380 Γöé          Γöé                Γöé               Γöé
+
+Γöé    .appdesc       Γöé          256 Γöé          Γöé                Γöé               Γöé
+
+Γöé DIRAM             Γöé       135595 Γöé    39.68 Γöé         206165 Γöé        341760 Γöé
+
+Γöé    .bss           Γöé        70768 Γöé    20.71 Γöé                Γöé               Γöé
+
+Γöé    .text          Γöé        54011 Γöé     15.8 Γöé                Γöé               Γöé
+
+Γöé    .data          Γöé        10816 Γöé     3.16 Γöé                Γöé               Γöé
+
+Γöé IRAM              Γöé        16384 Γöé    100.0 Γöé              0 Γöé         16384 Γöé
+
+Γöé    .text          Γöé        15356 Γöé    93.73 Γöé                Γöé               Γöé
+
+Γöé    .vectors       Γöé         1028 Γöé     6.27 Γöé                Γöé               Γöé
+
+Γöé RTC SLOW          Γöé           32 Γöé     0.39 Γöé           8160 Γöé          8192 Γöé
+
+Γöé    .force_slow    Γöé           32 Γöé     0.39 Γöé                Γöé               Γöé
+
+Γöé RTC FAST          Γöé           24 Γöé     0.29 Γöé           8168 Γöé          8192 Γöé
+
+Γöé    .rtc_reserved  Γöé           24 Γöé     0.29 Γöé                Γöé               Γöé
+
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+
+Total image size: 1368151 bytes (.bin may be padded larger)
+
+Note: The reported total sizes may be smaller than those in the technical 
+
+reference manual due to reserved memory and application configuration. The total
+
+flash size available for the application is not included by default, as it 
+
+cannot be reliably determined due to the presence of other data like the 
+
+bootloader, partition table, and application partition size.
+

@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-11-28T23:31:00.996240",
+  "mode": "esp32s3_COM9",
+  "baud": 921600,
+  "stats": {
+    "beats": 1778,
+    "samples": 650000,
+    "frames_ok": 7535,
+    "crc_err": 0,
+    "drop_uf": 0,
+    "drop_qf": 0,
+    "heap_boot": 296440,
+    "heap_free": 157656,
+    "heap_min": 155852,
+    "peak_sram": 140588,
+    "model_ram": 128756
+  }
+}

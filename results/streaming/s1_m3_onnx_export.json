@@ -1,0 +1,112 @@
+{
+  "generated_at": "2026-11-28T22:38:54.859918",
+  "seed": 44,
+  "ckpt_path": "checkpoints/cnn1d_binary_dsB_rr_causal_best_seed44.pt",
+  "onnx_path": "export/m3_wave_seed44_fp32.onnx",
+  "onnx_bytes": 120255,
+  "header_path": "esp32s3/streaming/m3_rr_head.h",
+  "spatial_len": 32,
+  "val_youden_j_th": 0.72,
+  "val_youden_j": 0.627652,
+  "val_spec85_th": 0.98,
+  "w_rr": [
+    [
+      0.5689203143119812,
+      0.9306418299674988,
+      0.8345625400543213
+    ],
+    [
+      -0.6124847531318665,
+      -0.8999108076095581,
+      -0.7268875241279602
+    ]
+  ],
+  "onnx_nodes": [
+    [
+      "/features/features.0/Conv",
+      "Conv"
+    ],
+    [
+      "/features/features.1/Relu",
+      "Relu"
+    ],
+    [
+      "/features/features.2/MaxPool",
+      "MaxPool"
+    ],
+    [
+      "/features/features.3/Conv",
+      "Conv"
+    ],
+    [
+      "/features/features.4/Relu",
+      "Relu"
+    ],
+    [
+      "/features/features.5/Conv",
+      "Conv"
+    ],
+    [
+      "/features/features.6/Relu",
+      "Relu"
+    ],
+    [
+      "/features/features.7/MaxPool",
+      "MaxPool"
+    ],
+    [
+      "/features/features.8/Conv",
+      "Conv"
+    ],
+    [
+      "/features/features.9/Relu",
+      "Relu"
+    ],
+    [
+      "/features/features.10/Conv",
+      "Conv"
+    ],
+    [
+      "/features/features.11/Relu",
+      "Relu"
+    ],
+    [
+      "/features/features.12/MaxPool",
+      "MaxPool"
+    ],
+    [
+      "/features/features.13/Conv",
+      "Conv"
+    ],
+    [
+      "/features/features.14/Relu",
+      "Relu"
+    ],
+    [
+      "/features/features.15/Conv",
+      "Conv"
+    ],
+    [
+      "/features/features.16/Relu",
+      "Relu"
+    ],
+    [
+      "/avg_pool/AveragePool",
+      "AveragePool"
+    ],
+    [
+      "/flatten/Flatten",
+      "Flatten"
+    ],
+    [
+      "/classifier/Gemm",
+      "Gemm"
+    ]
+  ],
+  "gate_s1_verify_500": {
+    "max_abs_logit_diff": 2.86102294921875e-06,
+    "mean_abs_logit_diff": 5.551427761929517e-07,
+    "label_agree_pct": 100.0,
+    "pass": true
+  }
+}

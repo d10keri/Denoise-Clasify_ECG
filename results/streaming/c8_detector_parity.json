@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-11-28T21:02:58.760455",
+  "compiler": "C:\\msys64\\ucrt64\\bin\\gcc.EXE",
+  "records": {
+    "100": {
+      "n_py": 2269,
+      "n_c": 2269,
+      "exact_count_match": true,
+      "max_abs_diff_samples": 0,
+      "n_exact_0samp": 2269,
+      "n_within_1samp": 2269,
+      "pct_within_1samp": 100.0,
+      "pass_plan_tol": true,
+      "c_timing": "samples=650000 events=2269 elapsed_ms=26.000 us_per_sample=0.0400"
+    },
+    "119": {
+      "n_py": 1985,
+      "n_c": 1985,
+      "exact_count_match": true,
+      "max_abs_diff_samples": 0,
+      "n_exact_0samp": 1985,
+      "n_within_1samp": 1985,
+      "pct_within_1samp": 100.0,
+      "pass_plan_tol": true,
+      "c_timing": "samples=650000 events=1985 elapsed_ms=13.000 us_per_sample=0.0200"
+    },
+    "200": {
+      "n_py": 2598,
+      "n_c": 2598,
+      "exact_count_match": true,
+      "max_abs_diff_samples": 0,
+      "n_exact_0samp": 2598,
+      "n_within_1samp": 2598,
+      "pct_within_1samp": 100.0,
+      "pass_plan_tol": true,
+      "c_timing": "samples=650000 events=2598 elapsed_ms=15.000 us_per_sample=0.0231"
+    },
+    "222": {
+      "n_py": 2472,
+      "n_c": 2472,
+      "exact_count_match": true,
+      "max_abs_diff_samples": 0,
+      "n_exact_0samp": 2472,
+      "n_within_1samp": 2472,
+      "pct_within_1samp": 100.0,
+      "pass_plan_tol": true,
+      "c_timing": "samples=650000 events=2472 elapsed_ms=20.000 us_per_sample=0.0308"
+    },
+    "232": {
+      "n_py": 1781,
+      "n_c": 1781,
+      "exact_count_match": true,
+      "max_abs_diff_samples": 0,
+      "n_exact_0samp": 1781,
+      "n_within_1samp": 1781,
+      "pct_within_1samp": 100.0,
+      "pass_plan_tol": true,
+      "c_timing": "samples=650000 events=1781 elapsed_ms=16.000 us_per_sample=0.0246"
+    }
+  },
+  "c_block_invariance_rec100": {
+    "exact_match_1_32_360": true,
+    "n_events": 204
+  }
+}
