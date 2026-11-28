@@ -130,3 +130,46 @@ Câu hỏi này cần được sửa sau khi xác định baseline tốt nhất 
 Hiện dự án đã tiến xa ở huấn luyện, đánh giá host, lượng tử hóa và firmware suy luận. Điểm chưa được giải quyết là **đường đi từ waveform thô tới beat đầu vào của model trên board thật**. Kết quả host/QEMU hữu ích làm mốc kỹ thuật, nhưng chưa trả lời được câu hỏi về preprocessing streaming, nhiễu thực tế và chi phí toàn hệ thống.
 
 Ở buổi lab, nên xin phản biện về ba quyết định trước khi mở rộng: (1) bối cảnh ứng dụng và tiêu chí thời gian thực cần nhắm tới; (2) baseline lọc và R-detector công bằng để so sánh; (3) protocol phát lại MIT-BIH/NSTDB và cách đo latency, RAM, năng lượng trên ESP32-S3. Chốt được ba điểm này sẽ tạo vòng thử nghiệm nhỏ có thể giải thích kết quả, thay vì thêm nhiều kỹ thuật cùng lúc.
+
+## 7. Đề xuất xử lý ba vấn đề đầu tiên
+
+### Nguyên tắc chung
+
+Không thay bộ lọc, detector R, cửa sổ và chuẩn hóa cùng lúc. Mỗi vòng chỉ thêm một thay đổi; giữ nguyên record/split, model và điều kiện chạy để nếu metric đổi thì truy được nguyên nhân.
+
+### Vấn đề 1 — Chuyển từ `filtfilt` sang lọc causal
+
+1. Giữ `filtfilt` hiện tại làm **mốc offline**; không xóa baseline.
+2. Tạo một phiên bản causal Butterworth dạng second-order sections (SOS) với cùng sampling rate và cutoff ban đầu. Xử lý theo block nhưng truyền tiếp trạng thái cuối bộ lọc sang block sau; không reset trạng thái ở ranh giới block. `scipy.signal.sosfilt` hỗ trợ đưa trạng thái đầu vào và nhận trạng thái cuối, phù hợp để làm tham chiếu streaming trên PC ([SciPy `sosfilt`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.sosfilt.html)).
+3. Chạy hai preprocessing trên cùng các record MIT-BIH. Trước hết đo độ lệch dạng sóng và dịch vị trí R; sau đó dùng **model cũ chưa retrain** để đo mức giảm do thay preprocessing. Chỉ sau phép đo đó mới huấn luyện lại model bằng tín hiệu đã xử lý causal nếu mức giảm đáng kể.
+4. Kiểm tra đáp ứng lúc khởi động và thời gian ổn định của bộ lọc. Không tính những mẫu đầu chưa ổn định như dữ liệu bình thường. Chưa thêm notch 50 Hz vào vòng đầu; bandpass hiện tại giữ 50 Hz trong dải thông. Nếu cần notch, thêm như một thí nghiệm riêng để biết nó giúp gì và làm đổi ECG ra sao.
+5. Khi chuyển sang C trên ESP32, so đầu ra C với Python `sosfilt` theo cùng luồng/block/state. Đây là kiểm tra tính đúng của bản port; không yêu cầu causal output phải giống `filtfilt`, vì hai chế độ không cùng pha.
+
+**Kết quả cần có:** phiên bản lọc causal được cố định, phép so sánh waveform/R, metric classifier với model gốc và—nếu cần—metric sau khi train lại trên preprocessing causal.
+
+### Vấn đề 2 — Thêm và đánh giá detector R
+
+1. Dùng detector QRS kiểu **Pan–Tompkins** làm baseline thực dụng đầu tiên, thay vì tự thiết kế detector mới. Đây là thuật toán real-time dùng lọc, đạo hàm, bình phương, tích phân cửa sổ và ngưỡng thích nghi; cần triển khai/hiệu chỉnh cho tần số lấy mẫu 360 Hz của dự án ([Pan & Tompkins, 1985](https://pubmed.ncbi.nlm.nih.gov/3997178/)).
+2. Đánh giá detector riêng trên record MIT-BIH chưa dùng để hiệu chỉnh. Annotation chỉ dùng làm ground truth, không đưa vào đầu vào firmware. Báo cáo sensitivity, PPV, phát hiện giả/bỏ sót và sai số định vị theo mẫu/ms; chọn tolerance ghép sự kiện trước khi xem kết quả.
+3. Sau khi detector đạt mức dùng được, chạy hai nhánh phân loại trên cùng record: (a) cắt beat bằng annotation R để làm oracle baseline; (b) cắt beat bằng R do detector tìm. Chênh lệch metric giữa hai nhánh ước lượng phần ảnh hưởng của detector và jitter.
+4. Đo jitter quanh vị trí R ở độ phân giải mẫu, không chỉ báo “đã tìm thấy QRS”. Model hiện được augment dịch tối đa ±3 mẫu khi train; so phân bố jitter thật với mức này. Nếu lệch lớn hơn, thử tăng augmentation hoặc căn lại cửa sổ rồi train/evaluate lại, mỗi thay đổi một vòng.
+
+**Kết quả cần có:** chất lượng detector độc lập và mức thay đổi Recall/Specificity của classifier khi dùng R tự động thay cho annotation.
+
+### Vấn đề 3 — Chốt cửa sổ và ngân sách độ trễ
+
+1. **Vòng đầu giữ nguyên input 260 mẫu** để không đổi giao diện model. Đo rõ thời gian chờ đủ 161 mẫu sau R (`447 ms` tại 360 Hz), thời gian detector quyết định, thời gian inference và tổng độ trễ từ sự kiện R đến output. Ghi riêng thời điểm R xảy ra và thời điểm firmware phát hiện/xuất kết quả.
+2. Trước khi tối ưu, chốt deadline ứng dụng. Nếu chấp nhận output trễ sau R khoảng 447 ms cộng thời gian xử lý, giữ cửa sổ cũ để có baseline trên board. Độ trễ này vẫn có thể khác với throughput: thiết bị có thể xử lý đều từng beat nhưng kết quả của một beat được phát muộn.
+3. Nếu cần quyết định trong tối đa 300 ms ở 360 Hz, tổng ngân sách chỉ tương đương 108 mẫu. Cửa sổ hiện tại cần 161 mẫu tương lai nên không thể đạt deadline đó nếu giữ nguyên cách cắt. Khi ấy phải giảm phần mẫu sau R (thực tế dưới 108 mẫu vì detector và tính toán cũng cần thời gian), hoặc đổi sang cửa sổ chỉ dùng quá khứ; cả hai đều đổi phân phối đầu vào nên cần build dataset/preprocessing mới và **train lại** classifier.
+4. Đánh giá ứng viên cửa sổ mới trên validation trước; chốt rồi mới dùng test một lần. So song song chất lượng phân loại và độ trễ đầu-cuối—không chọn cửa sổ chỉ vì chạy nhanh.
+
+**Kết quả cần có:** một quyết định có số liệu: giữ cửa sổ 260 mẫu và chấp nhận độ trễ, hay đổi cửa sổ rồi huấn luyện lại để đạt deadline.
+
+### Thứ tự thực hiện đề nghị
+
+1. Python raw replay MIT-BIH: causal filter + annotation R; so với baseline `filtfilt`.
+2. Causal filter trên ESP32-S3: phát lại cùng waveform ở 360 Hz và kiểm tra parity với Python.
+3. Thêm detector R; đo riêng detector, rồi đo tác động của R tự động lên classifier.
+4. Đo độ trễ với cửa sổ 260 mẫu; chỉ đổi cửa sổ nếu deadline ứng dụng yêu cầu.
+
+Ở các bước này chưa cần triển khai denoiser hoặc thay kiến trúc CNN. Mục tiêu là tạo một baseline streaming có thể lặp lại và biết rõ chất lượng thay đổi do bộ lọc, detector hay cửa sổ.
