@@ -1,0 +1,62 @@
+<div id="ecg-threshold-explorer">
+  <style>
+    #ecg-threshold-explorer { display: grid; gap: var(--font-size-base); }
+    #ecg-threshold-explorer .threshold-header { display: flex; justify-content: space-between; align-items: start; gap: var(--font-size-base); }
+    #ecg-threshold-explorer .threshold-values { display: flex; flex-wrap: wrap; gap: calc(var(--font-size-base) * 0.5) var(--font-size-base); }
+    #ecg-threshold-explorer .threshold-values dl { margin: 0; flex: 1 0 8em; }
+    #ecg-threshold-explorer .threshold-values dd { margin: 0; font-weight: 500; }
+  </style>
+  <div>
+    <h3>Đổi ngưỡng của M3 FP32</h3>
+    <p class="text-small text-muted">Seed 44 · E2 trên host · 49.369 nhịp khớp</p>
+  </div>
+  <div>
+    <div class="threshold-header">
+      <label class="form-label" for="ecg-score-threshold">Ngưỡng gán nhãn non-N</label>
+      <span id="ecg-score-value" class="tabular-nums">0,72</span>
+    </div>
+    <input class="form-range" id="ecg-score-threshold" type="range" min="0" max="99" step="1" value="72" aria-valuetext="0,72">
+  </div>
+  <div class="threshold-values" aria-live="polite">
+    <dl><dt>Recall</dt><dd id="ecg-live-recall" class="tabular-nums">93,54%</dd></dl>
+    <dl><dt>Specificity N</dt><dd id="ecg-live-specificity" class="tabular-nums">77,71%</dd></dl>
+    <dl><dt>Báo nhầm nhịp N</dt><dd id="ecg-live-false-positive" class="tabular-nums">9.815</dd></dl>
+  </div>
+  <script>
+    (() => {
+      const root = document.getElementById('ecg-threshold-explorer');
+      const slider = root.querySelector('#ecg-score-threshold');
+      const value = root.querySelector('#ecg-score-value');
+      const recall = root.querySelector('#ecg-live-recall');
+      const specificity = root.querySelector('#ecg-live-specificity');
+      const falsePositive = root.querySelector('#ecg-live-false-positive');
+      const counts = [
+        [5342,44027], [5315,34908], [5308,31973], [5304,30141], [5295,28829], [5287,27758], [5284,26870], [5278,26044], [5271,25346], [5265,24756],
+        [5260,24152], [5256,23605], [5249,23132], [5246,22673], [5244,22198], [5240,21789], [5230,21416], [5218,21027], [5216,20664], [5210,20346],
+        [5206,20047], [5202,19733], [5198,19465], [5194,19168], [5191,18844], [5189,18553], [5184,18255], [5182,17980], [5179,17731], [5176,17491],
+        [5174,17269], [5169,17058], [5166,16862], [5162,16625], [5157,16396], [5155,16204], [5149,16029], [5149,15816], [5148,15628], [5142,15427],
+        [5137,15232], [5131,15038], [5128,14853], [5125,14677], [5120,14517], [5113,14348], [5108,14159], [5105,13992], [5102,13820], [5096,13643],
+        [5094,13468], [5088,13308], [5083,13136], [5081,12984], [5079,12793], [5074,12631], [5067,12464], [5066,12291], [5062,12127], [5054,11960],
+        [5050,11788], [5047,11614], [5043,11458], [5035,11295], [5031,11129], [5028,10971], [5026,10815], [5023,10639], [5019,10489], [5015,10302],
+        [5012,10149], [5003,9970], [4997,9815], [4990,9638], [4983,9448], [4978,9274], [4975,9109], [4967,8923], [4960,8739], [4950,8578],
+        [4938,8389], [4930,8176], [4920,7958], [4912,7733], [4904,7527], [4894,7283], [4882,7037], [4867,6818], [4852,6569], [4833,6307],
+        [4820,6023], [4804,5713], [4773,5380], [4746,5056], [4704,4670], [4644,4256], [4560,3737], [4442,3149], [4222,2477], [3715,1685],
+      ];
+      const decimal = new Intl.NumberFormat('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const percent = new Intl.NumberFormat('vi-VN', { style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const integer = new Intl.NumberFormat('vi-VN');
+      const [positiveSupport, negativeSupport] = counts[0];
+      function update() {
+        const index = Number(slider.value);
+        const [tp, fp] = counts[index];
+        value.textContent = decimal.format(index / 100);
+        slider.setAttribute('aria-valuetext', value.textContent);
+        recall.textContent = percent.format(tp / positiveSupport);
+        specificity.textContent = percent.format((negativeSupport - fp) / negativeSupport);
+        falsePositive.textContent = integer.format(fp);
+      }
+      slider.addEventListener('input', update);
+      update();
+    })();
+  </script>
+</div>
