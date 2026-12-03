@@ -1,5 +1,7 @@
 # Báo cáo Triển khai & Đo đạc trên Silicon thật ESP32-S3 — Giai đoạn D & E (M3 `CNN1DBinaryDSRR`)
 
+> **Cập nhật phạm vi số đo.** Log silicon dưới đây bao phủ 4 record. Các chỉ số trên 22 record đến từ host. Thời gian suy luận được đo trên chip. L1 được tính từ số mẫu chờ và thời gian từng công đoạn. Phép tổng hợp theo beat đếm lặp các block có nhiều beat và bỏ các block rỗng. Xem [mốc đóng băng và giao thức benchmark mới](../../reports/m3_freeze.md).
+
 **Ngày đo:** 28/11/2026  
 **Git base commit:** `23c68ec26f641840331e9eabe6550192aea5c612` (kèm toàn bộ mã nguồn streaming Phase A–E)  
 **Phần cứng thật:** `ESP32-S3 (QFN56) rev v0.2` · `CPU 240 MHz` · `16 MB Quad Flash` · `8 MB Embedded PSRAM` · `MAC f8:5b:1b:98:2d:60` · Cổng `COM9` (`USB-Enhanced-SERIAL CH343`, `UART0 @ 921600 bps`)  

@@ -1,0 +1,7 @@
+stage,median_ms,p95_ms,max_ms,mean_ms
+inference_per_beat,0.1,0.1,0.1,0.1
+filter_per_block,0.0,0.0,0.0,0.0
+detector_per_block,0.0,0.0,0.0,0.0
+window_per_block,0.0,0.0,0.0,0.0
+stage_compute_per_block,0.0,0.1,0.1,0.0113
+scheduled_R_to_host_label_including_transport,519.9183,538.0007,542.5713,507.8181

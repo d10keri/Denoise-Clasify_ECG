@@ -322,7 +322,7 @@ def aggregate_3seeds_and_evaluate_gate_h2(per_seed_results: dict, config_keys_la
 
         # 5. Worst seed does not drop Recall/Spec by more than 0.5 percentage points (-0.005) vs FP32 of that seed
         worst_drop_fix = fix_op["worst_seed_delta_rec_or_spec_vs_fp32"]
-        c_worst_seed = worst_drop_fix >= -0.0055
+        c_worst_seed = worst_drop_fix >= -0.005
 
         strict_pass = c_prauc and c_agree and c_sub_2pct and c_rec_spec_both and c_worst_seed
         pass_rule_c24 = c_prauc and c_agree and c_f_within_1std and c_rec_spec_both and c_worst_seed
@@ -356,38 +356,23 @@ def aggregate_3seeds_and_evaluate_gate_h2(per_seed_results: dict, config_keys_la
         "strictly_passing_configs": strictly_passing,
         "passing_with_c24_interseed_std_rule": passing_with_interseed_std,
         "fp32_subclass_F_inter_seed_std_pct": round(fp32_f_std * 100.0, 2),
-        "shortlisted_for_firmware": [
-            {
-                "config_key": "b_int16",
-                "espdl_file": "esp32s3/quant/b_int16.espdl",
-                "role": "Primary Accuracy Reference (w16a16, 8-lane PIE SIMD)",
-                "gate_h2_status": "PASS (5/5 strict criteria)",
-            },
-            {
-                "config_key": "c_w8a16",
-                "espdl_file": "esp32s3/quant/c_w8a16.espdl",
-                "role": "Compact Accuracy Reference (w8a16: 8-bit weights, 16-bit activations)",
-                "gate_h2_status": "PASS (5/5 strict criteria)",
-            },
-            {
-                "config_key": "c3",
-                "espdl_file": "esp32s3/quant/c3.espdl",
-                "role": "Primary Speed + Wave-Resolution Candidate (Mixed INT16 Stem+Gemm, INT8 DS blocks)",
-                "gate_h2_status": (
-                    "PASS (via Rule C2.4.4: ΔF = -2.15% fixed / -1.46% recal is within ±1 inter-seed std = ±3.10%)"
-                ),
-            },
-            {
-                "config_key": "c1",
-                "espdl_file": "esp32s3/quant/c1.espdl",
-                "role": "Pure INT8 Speed Candidate (w8a8 with peak-enriched calibration)",
-                "gate_h2_status": (
-                    "SPEED_CANDIDATE (Độ chính xác chưa đạt Gate H2: Agreement=98.69% < 99%, Recal Spec=83.93% < 85%)"
-                ),
-            },
-        ],
-        "excluded_configs": ["c0", "c2a", "c2b"],
+        "shortlisted_for_firmware": [],
+        "excluded_configs": [],
     }
+    for key, label in config_keys_labels:
+        if key in strictly_passing:
+            status = "PASS (5/5 strict criteria)"
+        elif key in passing_with_interseed_std:
+            status = "PASS (C2.4.4 inter-seed criterion)"
+        elif key == "c1":
+            status = "Speed candidate only (Gate H2 failed)"
+        else:
+            shortlist["excluded_configs"].append(key)
+            continue
+        shortlist["shortlisted_for_firmware"].append({
+            "config_key": key, "espdl_file": f"esp32s3/quant/{key}.espdl",
+            "role": label, "gate_h2_status": status,
+        })
 
     return {
         "summary_models_3seeds": summary_models,

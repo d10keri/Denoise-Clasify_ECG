@@ -4,27 +4,27 @@ Prepare, build, QEMU-preflight, and flash esp32s3/ecg_streaming (M3 streaming fi
 
 Modes:
   --mode qemu     : Build with -DECG_QEMU_WORKAROUNDS=ON, merge 4MB flash image, run QEMU ESP32-S3,
-                    and verify SELFTEST_RESULT=PASS (saves results/streaming/s5_qemu_preflight.log).
+                    and verify SELFTEST_RESULT=PASS (saves results/streaming/m3_freeze/s5_qemu_preflight.log).
   --mode silicon  : Build final firmware with -DECG_QEMU_WORKAROUNDS=OFF (100% native PIE SIMD),
-                    collect idf.py size report (saves results/streaming/s4_firmware_size.txt).
+                    collect idf.py size report (saves results/streaming/m3_freeze/s4_firmware_size.txt).
   --flash --port COMx : Flash the built silicon firmware to a real ESP32-S3 board.
 """
 import argparse
 import json
 import os
-import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PROJ_DIR = ROOT / "esp32s3" / "ecg_streaming"
-QEMU_REF_DIR = ROOT / "esp32s3" / "ecg_qemu"
-ESPDL_SRC = ROOT / "esp32s3" / "quant_m3" / "m3_c_w8a16.espdl"
-RESULTS_DIR = ROOT / "results" / "streaming"
+sys.path.insert(0, str(ROOT))
+from scripts.streaming.frozen_m3 import verify_assets
 
-ESPRESSIF_ROOT = Path(r"C:\Users\vietc\ESP_SDK\Espressif")
-IDF_PATH = ESPRESSIF_ROOT / "frameworks" / "esp-idf-v5.5.2"
+PROJ_DIR = ROOT / "esp32s3" / "ecg_streaming"
+RESULTS_DIR = ROOT / "results" / "streaming" / "m3_freeze"
+
+ESPRESSIF_ROOT = Path(os.environ.get("IDF_TOOLS_PATH", r"C:\Users\vietc\ESP_SDK\Espressif"))
+IDF_PATH = Path(os.environ.get("IDF_PATH", ESPRESSIF_ROOT / "frameworks" / "esp-idf-v5.5.2"))
 IDF_PYTHON = ESPRESSIF_ROOT / "python_env" / "idf5.5_py3.11_env" / "Scripts" / "python.exe"
 IDF_PY = IDF_PATH / "tools" / "idf.py"
 IDF_TOOLS_PY = IDF_PATH / "tools" / "idf_tools.py"
@@ -37,12 +37,14 @@ QEMU_EXE = (
 def get_idf_env() -> dict:
     env = os.environ.copy()
     env["IDF_PATH"] = str(IDF_PATH)
+    env["IDF_TARGET"] = "esp32s3"
     env["IDF_TOOLS_PATH"] = str(ESPRESSIF_ROOT)
     env["IDF_PYTHON_ENV_PATH"] = str(IDF_PYTHON.parents[1])
+    env["PYTHONIOENCODING"] = "utf-8"
 
     res = subprocess.run(
         [str(IDF_PYTHON), str(IDF_TOOLS_PY), "export", "--format", "key-value"],
-        capture_output=True, text=True, env=env, check=True,
+        capture_output=True, encoding="utf-8", errors="replace", env=env, check=True,
     )
     for line in res.stdout.splitlines():
         if "=" in line:
@@ -53,31 +55,26 @@ def get_idf_env() -> dict:
     return env
 
 
-def sync_assets():
-    # Copy winning M3 .espdl into main/
-    dst_espdl = PROJ_DIR / "main" / "m3_c_w8a16.espdl"
-    assert ESPDL_SRC.exists(), f"Missing {ESPDL_SRC} (run S2 first)"
-    shutil.copyfile(str(ESPDL_SRC), str(dst_espdl))
-
-    # Reuse already-downloaded & QEMU-guarded managed_components + dependencies.lock from ecg_qemu
-    src_mc = QEMU_REF_DIR / "managed_components"
-    dst_mc = PROJ_DIR / "managed_components"
-    if not dst_mc.exists() and src_mc.exists():
-        print(f"[Sync] Copying managed_components from {src_mc} -> {dst_mc} ...", flush=True)
-        shutil.copytree(str(src_mc), str(dst_mc))
-
-    src_lock = QEMU_REF_DIR / "dependencies.lock"
-    dst_lock = PROJ_DIR / "dependencies.lock"
-    if not dst_lock.exists() and src_lock.exists():
-        shutil.copyfile(str(src_lock), str(dst_lock))
-
-
 def run_idf(env: dict, args: list, label: str):
     cmd = [str(IDF_PYTHON), str(IDF_PY), "-C", str(PROJ_DIR)] + args
     print(f"[ESP-IDF] {label}: {' '.join(args)}", flush=True)
-    res = subprocess.run(cmd, capture_output=True, text=True, env=env)
+    res = subprocess.run(cmd, capture_output=True, encoding="utf-8", errors="replace", env=env)
     out = (res.stdout or "") + "\n" + (res.stderr or "")
     return res.returncode, out
+
+
+def prepare_qemu_components(env):
+    component = PROJ_DIR / "managed_components" / "espressif__esp-dl"
+    if not component.is_dir():
+        rc, details = run_idf(env, ["reconfigure"], "Fetch locked components")
+        if rc:
+            raise RuntimeError(details)
+    directory = "--directory=" + component.relative_to(ROOT).as_posix()
+    patch = str(PROJ_DIR / "esp-dl-qemu.patch")
+    cmd = ["git", "apply", directory]
+    if subprocess.run(cmd + ["--reverse", "--check", patch], cwd=ROOT, capture_output=True).returncode:
+        subprocess.run(cmd + ["--check", patch], cwd=ROOT, check=True)
+        subprocess.run(cmd + [patch], cwd=ROOT, check=True)
 
 
 def merge_qemu_flash(env: dict) -> Path:
@@ -137,16 +134,18 @@ def main():
     args = parser.parse_args()
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    sync_assets()
+    verify_assets()
     env = get_idf_env()
 
     if args.flash:
-        assert args.port, "--port COMx is required with --flash"
-        rc, out = run_idf(env, ["-p", args.port, "flash"], f"Flash to {args.port}")
+        if not args.port:
+            parser.error("--port COMx is required with --flash")
+        rc, out = run_idf(env, ["-DECG_QEMU_WORKAROUNDS=OFF", "-p", args.port, "flash"], f"Flash to {args.port}")
         print(out)
         sys.exit(rc)
 
     if args.mode in ("qemu", "both"):
+        prepare_qemu_components(env)
         rc, out = run_idf(env, ["-DECG_QEMU_WORKAROUNDS=ON", "build"], "Build (QEMU preflight)")
         if rc != 0:
             print(out[-4000:])
@@ -154,7 +153,7 @@ def main():
         flash_bin = merge_qemu_flash(env)
         qlog = run_qemu(flash_bin, timeout_sec=30.0)
         log_path = RESULTS_DIR / "s5_qemu_preflight.log"
-        log_path.write_text(qlog, encoding="utf-8")
+        log_path.write_text("\n".join(line.rstrip() for line in qlog.splitlines()).rstrip() + "\n", encoding="utf-8")
         print("\n=== QEMU Preflight Key Lines ===")
         for ln in qlog.splitlines():
             if any(k in ln for k in ("MODEL_LOADED", "SELFTEST_", "BEAT,", "ECG_STREAMING", "ERROR", "FATAL")):
@@ -169,9 +168,11 @@ def main():
         if rc != 0:
             print(out[-4000:])
             sys.exit(rc)
-        rc_sz, sz_out = run_idf(env, ["size"], "idf.py size")
+        rc_sz, sz_out = run_idf(env, ["size", "--format", "csv"], "idf.py size")
+        if rc_sz:
+            raise RuntimeError(sz_out)
         sz_path = RESULTS_DIR / "s4_firmware_size.txt"
-        sz_path.write_text(sz_out, encoding="utf-8")
+        sz_path.write_text(sz_out.rstrip() + "\n", encoding="utf-8")
         print("\n=== Final Silicon Firmware Size (ECG_QEMU_WORKAROUNDS=OFF) ===")
         print(sz_out)
         bin_path = PROJ_DIR / "build" / "ecg_streaming.bin"

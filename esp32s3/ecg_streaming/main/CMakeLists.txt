@@ -10,5 +10,5 @@ idf_component_register(
         "."
         "../../streaming"
     EMBED_FILES
-        "m3_c_w8a16.espdl"
+        "../../quant_m3/m3_c_w8a16.espdl"
 )

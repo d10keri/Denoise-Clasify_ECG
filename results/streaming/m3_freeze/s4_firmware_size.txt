@@ -1,0 +1,57 @@
+Executing action: size
+Running ninja in directory 'C:\d2l-en\Denoise_Classify ECG\Denoise-Clasify_ECG\esp32s3\ecg_streaming\build'
+Executing "ninja all"...
+[1/4] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\d2l-en\Denoise_Classify ECG\Denoise-Clasify_ECG\esp32s3\ecg_streaming\build\esp-idf\esptool_py" && C:\Users\vietc\ESP_SDK\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:/Users/vietc/ESP_SDK/Espressif/frameworks/esp-idf-v5.5.2/components/partition_table/check_sizes.py --offset 0x8000 partition --type app "C:/d2l-en/Denoise_Classify ECG/Denoise-Clasify_ECG/esp32s3/ecg_streaming/build/partition_table/partition-table.bin" "C:/d2l-en/Denoise_Classify ECG/Denoise-Clasify_ECG/esp32s3/ecg_streaming/build/ecg_streaming.bin""
+
+ecg_streaming.bin binary size 0x14e160 bytes. Smallest app partition is 0x200000 bytes. 0xb1ea0 bytes (35%) free.
+
+
+[2/4] Performing build step for 'bootloader'
+
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\d2l-en\Denoise_Classify ECG\Denoise-Clasify_ECG\esp32s3\ecg_streaming\build\bootloader\esp-idf\esptool_py" && C:\Users\vietc\ESP_SDK\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:/Users/vietc/ESP_SDK/Espressif/frameworks/esp-idf-v5.5.2/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 "C:/d2l-en/Denoise_Classify ECG/Denoise-Clasify_ECG/esp32s3/ecg_streaming/build/bootloader/bootloader.bin""
+
+Bootloader binary size 0x5250 bytes. 0x2db0 bytes (36%) free.
+
+
+
+[3/4] No install step for 'bootloader'
+
+[4/4] Completed 'bootloader'
+
+Running ninja in directory 'C:\d2l-en\Denoise_Classify ECG\Denoise-Clasify_ECG\esp32s3\ecg_streaming\build'
+Executing "ninja size"...
+[0/1] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\d2l-en\Denoise_Classify ECG\Denoise-Clasify_ECG\esp32s3\ecg_streaming\build" && C:\Users\vietc\ESP_SDK\Espressif\tools\cmake\3.30.2\bin\cmake.exe -D IDF_SIZE_TOOL=C:/Users/vietc/ESP_SDK/Espressif/python_env/idf5.5_py3.11_env/Scripts/python.exe;-m;esp_idf_size -D "MAP_FILE=C:/d2l-en/Denoise_Classify ECG/Denoise-Clasify_ECG/esp32s3/ecg_streaming/build/ecg_streaming.map" -D OUTPUT_JSON= -P C:/Users/vietc/ESP_SDK/Espressif/frameworks/esp-idf-v5.5.2/tools/cmake/run_size_tool.cmake"
+
+"Memory Type/Section","Used [bytes]","Used [%]","Remain [bytes]","Total [bytes]"
+
+"Flash Code","1108368","","",""
+
+".text","1108368","","",""
+
+"Flash Data","178684","","",""
+
+".rodata","178428","","",""
+
+".appdesc","256","","",""
+
+"DIRAM","135595","39.68","206165","341760"
+
+".bss","70768","20.71","",""
+
+".text","54011","15.8","",""
+
+".data","10816","3.16","",""
+
+"IRAM","16384","100.0","0","16384"
+
+".text","15356","93.73","",""
+
+".vectors","1028","6.27","",""
+
+"RTC SLOW","32","0.39","8160","8192"
+
+".force_slow","32","0.39","",""
+
+"RTC FAST","24","0.29","8168","8192"
+
+".rtc_reserved","24","0.29","",""

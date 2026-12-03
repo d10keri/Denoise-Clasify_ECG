@@ -87,6 +87,7 @@ int main(void) {
                        t1 - t0, t2 - t1, t3 - t2, 100LL,
                        250000U, 240000U);
             }
+            printf("BLOCK,%u,%lld,%lld,%lld\n", (unsigned)frame.n_samples, t1-t0, t2-t1, t3-t2);
             printf("ACK,%u,%u\n", (unsigned int)frame.seq, (unsigned int)nb);
             fflush(stdout);
         } else if (frame.cmd == ECG_CMD_STATS) {

@@ -1,6 +1,6 @@
 """
 test_leakage.py
-Kiểm tra toàn diện data leakage cho Phase 1 MITDB dataset. (Level 1 & 2)
+Kiểm tra record và beat của DS1/DS2 gốc. Kiểm tra bệnh nhân cho M3 nằm ở tests/streaming/test_frozen_m3.py.
 """
 import sys
 import numpy as np
@@ -57,11 +57,6 @@ def test_npz_record_ids_no_overlap():
         'test':  PROCESSED_DIR / 'test.npz',
     }
     
-    for split_name, fp in files.items():
-        if not fp.exists():
-            print(f"  SKIP {split_name}: {fp} chua ton tai")
-            return
-    
     train_ids = set(np.load(files['train'])['record_ids'].tolist())
     val_ids   = set(np.load(files['val'])  ['record_ids'].tolist())
     test_ids  = set(np.load(files['test']) ['record_ids'].tolist())
@@ -76,7 +71,7 @@ def test_npz_record_ids_no_overlap():
     print(f"  - NPZ record IDs: train={len(train_ids)}, val={len(val_ids)}, test={len(test_ids)}")
 
 
-def test_npz_beat_indices_no_cross_patient_leak():
+def test_npz_record_beat_pairs_no_overlap():
     """
     Mỗi (record_id, beat_index) pair chỉ xuất hiện trong 1 split.
     """
@@ -85,11 +80,6 @@ def test_npz_beat_indices_no_cross_patient_leak():
         'val':   PROCESSED_DIR / 'val.npz',
         'test':  PROCESSED_DIR / 'test.npz',
     }
-    
-    for fp in files.values():
-        if not fp.exists():
-            print(f"  SKIP: NPZ files chua ton tai")
-            return
     
     def get_pairs(fp):
         data = np.load(fp)
@@ -122,10 +112,6 @@ def test_expected_record_ids_per_split():
     splits = get_split_records()
     
     for split_name, fp in files.items():
-        if not fp.exists():
-            print(f"  SKIP {split_name}: {fp} chua ton tai")
-            return
-        
         data             = np.load(fp)
         actual_ids       = set(data['record_ids'].tolist())
         expected_ids     = set(splits[split_name])
@@ -145,7 +131,7 @@ if __name__ == "__main__":
         test_excluded_records_not_in_any_split,
         test_total_records_count,
         test_npz_record_ids_no_overlap,
-        test_npz_beat_indices_no_cross_patient_leak,
+        test_npz_record_beat_pairs_no_overlap,
         test_expected_record_ids_per_split,
     ]
     passed = 0
@@ -157,3 +143,4 @@ if __name__ == "__main__":
         except AssertionError as e:
             print(f"  [FAIL]: {t.__name__}\n    {e}")
     print(f"\n{passed}/{len(tests)} tests passed")
+    sys.exit(int(passed != len(tests)))

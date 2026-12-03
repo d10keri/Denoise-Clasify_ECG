@@ -9,7 +9,7 @@ Export static ONNX for the waveform branch of M3 (CNN1DBinaryDSRR, Seed 44 chose
   - Verifies Gate S1: max abs logit error vs PyTorch CNN1DBinaryDSRR on 500 TEST beats < 1e-5
     and 100.0% label agreement.
 """
-import copy
+import argparse
 import json
 import math
 import sys
@@ -33,9 +33,10 @@ from src.streaming.rr_features import compute_causal_rr_features
 SEED = 44
 SETTLE_SAMPLES = 1335
 CKPT_PATH = ROOT / "checkpoints" / f"cnn1d_binary_dsB_rr_causal_best_seed{SEED}.pt"
-ONNX_OUT = ROOT / "export" / f"m3_wave_seed{SEED}_fp32.onnx"
-HEADER_OUT = ROOT / "esp32s3" / "streaming" / "m3_rr_head.h"
-META_OUT = ROOT / "results" / "streaming" / "s1_m3_onnx_export.json"
+EXPORT_DIR = ROOT / "export" / "m3_experiments"
+ONNX_OUT = EXPORT_DIR / f"m3_wave_seed{SEED}_fp32.onnx"
+HEADER_OUT = EXPORT_DIR / "m3_rr_head.h"
+META_OUT = EXPORT_DIR / "s1_m3_onnx_export.json"
 
 
 def build_m3_wave_wrapper(m3_model: CNN1DBinaryDSRR, input_length: int = 260):
@@ -97,7 +98,7 @@ def write_rr_head_header(w_rr: np.ndarray, th_val: float, th_spec85: float):
         "#ifndef ECG_M3_RR_HEAD_H",
         "#define ECG_M3_RR_HEAD_H",
         "",
-        f"// M3 (CNN1DBinaryDSRR, Seed {SEED} selected by best VAL AUROC=0.8917)",
+        f"// M3 (CNN1DBinaryDSRR, seed {SEED})",
         "// Algebraic RR head: logits[c] = wave_logits[c] + sum_{j=0..2} M3_W_RR[c][j] * rr[j]",
         f"#define M3_MODEL_SEED {SEED}",
         f"#define M3_TH_PROB_VAL_YJ {th_val:.6f}f",
@@ -127,7 +128,12 @@ def write_rr_head_header(w_rr: np.ndarray, th_val: float, th_spec85: float):
 
 
 def main():
-    ckpt = torch.load(CKPT_PATH, map_location="cpu", weights_only=False)
+    parser = argparse.ArgumentParser(description="Export an experimental M3 waveform and RR head")
+    parser.add_argument("--checkpoint", type=Path, default=CKPT_PATH, help="Seed 44 checkpoint")
+    checkpoint = parser.parse_args().checkpoint.resolve()
+    ckpt = torch.load(checkpoint, map_location="cpu", weights_only=False)
+    if ckpt.get("seed") != SEED:
+        parser.error(f"M3 export expects a checkpoint trained with seed {SEED}")
     m3 = CNN1DBinaryDSRR(variant="B", num_classes=2, rr_dim=3)
     m3.load_state_dict(ckpt["model_state_dict"])
     m3.eval()
@@ -188,7 +194,7 @@ def main():
     meta = {
         "generated_at": datetime.now().isoformat(),
         "seed": SEED,
-        "ckpt_path": str(CKPT_PATH.relative_to(ROOT)).replace("\\", "/"),
+        "ckpt_path": (checkpoint.relative_to(ROOT) if checkpoint.is_relative_to(ROOT) else checkpoint).as_posix(),
         "onnx_path": str(ONNX_OUT.relative_to(ROOT)).replace("\\", "/"),
         "onnx_bytes": ONNX_OUT.stat().st_size,
         "header_path": str(HEADER_OUT.relative_to(ROOT)).replace("\\", "/"),

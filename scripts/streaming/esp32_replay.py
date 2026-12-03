@@ -15,7 +15,6 @@ Usage (PC dry-run without hardware):
 """
 import argparse
 import csv
-import io
 import json
 import math
 import shutil
@@ -24,7 +23,6 @@ import subprocess
 import sys
 import tempfile
 import time
-from contextlib import redirect_stdout
 from datetime import datetime
 from pathlib import Path
 
@@ -35,11 +33,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from src.data.mitdb_loader import load_record
-from src.streaming.config import DetectorConfig, ExperimentConfig, FilterConfig, WindowConfig
+from scripts.streaming.eval_e2_models import stream_m3_inputs
+from scripts.streaming.frozen_m3 import load_wave_executor, patient_test_records
 from src.streaming.eval_matching import filter_valid_annotations, match_detections_to_gt
-from src.streaming.pan_tompkins import PanTompkinsConfig, PanTompkinsDetector
-from src.streaming.pipeline import StreamingPipeline
-from src.streaming.rr_features import StreamingRRTracker
 
 SYNC0 = 0xAA
 SYNC1 = 0x55
@@ -219,13 +215,20 @@ class ReplayClient:
                 return kv
 
     def stream_signal(self, raw_sig: np.ndarray, block_size: int = 360, realtime: bool = False):
+        if not 1 <= block_size <= 512:
+            raise ValueError("UART blocks support 1 to 512 samples")
         beats = []
+        self.block_times = []
         n = len(raw_sig)
-        t_block_period = block_size / 360.0
+        stream_start = time.perf_counter()
         for start in range(0, n, block_size):
-            t0 = time.perf_counter()
             chunk = raw_sig[start : start + block_size].astype(np.float32)
+            if realtime:
+                last_sample_time = stream_start + (start + len(chunk) - 1) / 360.0
+                time.sleep(max(0, last_sample_time - time.perf_counter()))
             s = self._next_seq()
+            first_beat = len(beats)
+            block_time = None
             self.link.write(encode_frame(CMD_BLOCK, s, chunk))
             while True:
                 ln = self.link.readline(timeout_s=10.0)
@@ -246,12 +249,21 @@ class ReplayClient:
                         "heap_free": int(p[15]),
                         "heap_min": int(p[16]),
                     })
+                    if realtime:
+                        r_time = stream_start + int(p[2]) / 360.0
+                        beats[-1]["replay_latency_us"] = (time.perf_counter() - r_time) * 1e6
+                elif ln.startswith("BLOCK,"):
+                    samples, filt, det, win = map(int, ln.split(",")[1:])
+                    if samples != len(chunk) or block_time is not None:
+                        raise ValueError(f"Invalid timing for block {s}")
+                    block_time = (samples, filt, det, win)
                 elif ln.startswith(f"ACK,{s},"):
+                    if int(ln.split(",")[2]) != len(beats) - first_beat:
+                        raise ValueError(f"Missing beat output for block {s}")
+                    if block_time is not None:
+                        infer = sum(b["t_inf_us"] for b in beats[first_beat:])
+                        self.block_times.append((*block_time, infer))
                     break
-            if realtime:
-                rem = t_block_period - (time.perf_counter() - t0)
-                if rem > 0:
-                    time.sleep(rem)
         return beats
 
 
@@ -266,44 +278,6 @@ def make_synthetic_200bpm(duration_sec: float = 30.0, fs: float = 360.0):
     return sig, peaks
 
 
-def build_live_ppq_executor():
-    """Build in-memory ESP-PPQ executor for m3_c_w8a16 (~2s) to verify exact quantized parity."""
-    try:
-        import torch
-        from esp_ppq.api import espdl_quantize_onnx
-        from esp_ppq.executor import TorchExecutor
-        from torch.utils.data import DataLoader, TensorDataset
-
-        onnx_src = ROOT / "export" / "m3_wave_seed44_fp32.onnx"
-        calib_npy = ROOT / "esp32s3" / "quant_m3" / "calib_m3_causal.npy"
-        if not onnx_src.exists() or not calib_npy.exists():
-            return None
-        calib = np.load(str(calib_npy)).astype(np.float32)
-        dl = DataLoader(TensorDataset(torch.from_numpy(calib)), batch_size=32, shuffle=False)
-        with tempfile.TemporaryDirectory() as td:
-            tmp_onnx = Path(td) / "m3_wave.onnx"
-            shutil.copyfile(str(onnx_src), str(tmp_onnx))
-            with redirect_stdout(io.StringIO()):
-                ppq_graph = espdl_quantize_onnx(
-                    onnx_import_file=str(tmp_onnx),
-                    espdl_export_file=str(Path(td) / "dummy.espdl"),
-                    calib_dataloader=dl,
-                    calib_steps=math.ceil(len(calib) / 32),
-                    input_shape=[1, 1, 260],
-                    target="esp32s3",
-                    num_of_bits=16,
-                    quant_type="w8a16",
-                    collate_fn=lambda b: b[0].to("cpu"),
-                    device="cpu",
-                    error_report=False,
-                    skip_export=True,
-                    verbose=0,
-                )
-        return TorchExecutor(graph=ppq_graph, device="cpu")
-    except Exception:
-        return None
-
-
 def run_python_reference(
     raw: np.ndarray,
     settle_samples: int,
@@ -312,18 +286,7 @@ def run_python_reference(
     fp32_model=None,
     ppq_executor=None,
 ):
-    cfg = ExperimentConfig(
-        name="py_ref",
-        block_size=360,
-        filter=FilterConfig(type="causal_sos", lowcut_hz=0.5, highcut_hz=60.0, fs=360.0, order=4, init_mode="step"),
-        detector=DetectorConfig(type="pan_tompkins"),
-        window=WindowConfig(before_r=99, after_r=161, zscore_eps=1e-8, settle_samples=settle_samples, max_lookback=768),
-    )
-    pipe = StreamingPipeline(cfg, detector=PanTompkinsDetector(PanTompkinsConfig()), classifier=None)
-    res = pipe.run_record(raw.astype(np.float64), block_size=360)
-
-    rrt = StreamingRRTracker(fs=360.0, history_k=8)
-    rrs = np.stack([rrt.update(int(rp)) for rp in res.r_positions], axis=0) if len(res.r_positions) else np.empty((0, 3), dtype=np.float32)
+    res, rrs = stream_m3_inputs(raw, settle_samples)
 
     fp32_logits = None
     fp32_preds = None
@@ -396,16 +359,16 @@ def compute_aami_metrics(all_gt_cls, all_det_probs, all_det_preds, all_rec_ids, 
         "fn": fn,
         "tn": tn,
         "fp": fp,
-        "recall_matched": round(tp / max(tp + fn, 1), 5),
-        "recall_e2e": round(tp / max(total_gt_non_n, 1), 5),
-        "specificity_n": round(tn / max(tn + fp, 1), 5),
-        "precision_non_n": round(tp / max(tp + fp, 1), 5),
+        "recall_matched": round(tp / (tp + fn), 5) if tp + fn else None,
+        "recall_e2e": round(tp / total_gt_non_n, 5) if total_gt_non_n else None,
+        "specificity_n": round(tn / (tn + fp), 5) if tn + fp else None,
+        "precision_non_n": round(tp / (tp + fp), 5) if tp + fp else None,
     }
     if len(np.unique(y2)) == 2:
         res["pr_auc"] = round(float(average_precision_score(y2, pb)), 5)
         res["auroc"] = round(float(roc_auc_score(y2, pb)), 5)
 
-    cls_names = {0: "N", 1: "S", 2: "V", 3: "F"}
+    cls_names = {0: "N", 1: "S", 2: "V", 3: "F", 4: "Q"}
     per_cls = {}
     for cid, cname in cls_names.items():
         mask = gt == cid
@@ -428,24 +391,30 @@ def compute_aami_metrics(all_gt_cls, all_det_probs, all_det_preds, all_rec_ids, 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=str, default=None, help="ESP32-S3 COM port (e.g. COM9)")
-    parser.add_argument("--baud", type=int, default=115200)
+    parser.add_argument("--baud", type=int, default=921600)
     parser.add_argument("--dry-run", action="store_true", help="Run against local C simulator (no hardware)")
     parser.add_argument("--records", type=int, nargs="*", default=[100, 200, 222, 232])
-    parser.add_argument("--all-test", action="store_true", help="Replay all 22 MIT-BIH TEST records")
+    parser.add_argument("--all-test", action="store_true", help="Replay the frozen patient-disjoint TEST (21 records)")
     parser.add_argument("--block-size", type=int, default=360)
     parser.add_argument("--max-seconds", type=float, default=None, help="Optional cap per record for quick smoke")
     parser.add_argument("--realtime", action="store_true", help="Pace transmission at real-time 360 Hz")
     parser.add_argument("--run-200bpm", action="store_true", help="Run Phase D5 200 BPM stress test")
     parser.add_argument("--capture-boot-selftest", type=str, default=None, help="Hard-reset board and save boot selftest log")
-    parser.add_argument("--out-prefix", type=str, default="", help="Optional prefix for output files")
+    parser.add_argument("--out-prefix", type=str, default="frozen_", help="Optional prefix for output files")
     args = parser.parse_args()
 
     with open(SPLIT_CFG, "r", encoding="utf-8") as f:
         split_cfg = yaml.safe_load(f)
     rules = split_cfg["evaluation_rules"]
     settle = int(rules["start_exclude_samples"])
-    record_ids = [int(r) for r in split_cfg["test_records"]] if args.all_test else list(args.records)
+    record_ids = patient_test_records(split_cfg) if args.all_test else list(args.records)
 
+    if not 1 <= args.block_size <= 512:
+        parser.error("--block-size must be in [1, 512]")
+    if not args.dry_run and not args.port:
+        parser.error("Specify --port COMx or --dry-run")
+    if args.max_seconds is not None and args.max_seconds <= 0:
+        parser.error("--max-seconds must be positive")
     with open(S1_META, "r", encoding="utf-8") as f:
         s1 = json.load(f)
     w_rr = np.array(s1["w_rr"], dtype=np.float32)
@@ -456,20 +425,15 @@ def main():
     fp32_model = None
     ppq_executor = None
     if not args.dry_run and len(record_ids) > 0:
-        try:
-            import torch
-            from src.models.cnn1d_binary_ds_rr import CNN1DBinaryDSRR
-            ckpt = torch.load(ROOT / s1["ckpt_path"], map_location="cpu", weights_only=False)
-            fp32_model = CNN1DBinaryDSRR(variant="B", num_classes=2, rr_dim=3)
-            fp32_model.load_state_dict(ckpt["model_state_dict"])
-            fp32_model.eval()
-            print("[Host Ref] Loaded PyTorch M3 FP32 reference.", flush=True)
-        except Exception as exc:
-            print(f"[Host Ref] PyTorch FP32 unavailable: {exc}", flush=True)
-        ppq_executor = build_live_ppq_executor()
-        if ppq_executor is not None:
-            print("[Host Ref] Built live ESP-PPQ m3_c_w8a16 reference.", flush=True)
+        import torch
+        from src.models.cnn1d_binary_ds_rr import CNN1DBinaryDSRR
+        ppq_executor = load_wave_executor()
+        ckpt = torch.load(ROOT / s1["ckpt_path"], map_location="cpu", weights_only=False)
+        fp32_model = CNN1DBinaryDSRR(variant="B", num_classes=2, rr_dim=3)
+        fp32_model.load_state_dict(ckpt["model_state_dict"])
+        fp32_model.eval()
 
+    link = None
     tmpdir_ctx = tempfile.TemporaryDirectory() if args.dry_run else None
     try:
         if args.dry_run:
@@ -477,7 +441,6 @@ def main():
             link = SubprocessLink(exe)
             mode_tag = "dry_run_sim"
         else:
-            assert args.port, "Specify --port COMx or --dry-run"
             link = SerialLink(args.port, baud=args.baud)
             mode_tag = f"esp32s3_{args.port}"
 
@@ -493,7 +456,8 @@ def main():
                     print("  |", ln, flush=True)
 
         client = ReplayClient(link)
-        assert client.ping(), "PING failed — check COM port / baudrate / board reset"
+        if not client.ping():
+            raise ConnectionError("No reply to PING on the replay link")
         print(f"[{mode_tag}] PING -> PONG OK", flush=True)
 
         stress_res = None
@@ -507,10 +471,12 @@ def main():
             ok200 = bool(
                 len(r200) > 1
                 and np.all(np.diff(r200) > 0)
-                and st200.get("drop_uf", 0) == 0
-                and st200.get("drop_qf", 0) == 0
-                and st200.get("crc_err", 0) == 0
-                and abs(len(r200) - exp200) <= 2
+                and st200["drop_uf"] == 0
+                and st200["drop_qf"] == 0
+                and st200["crc_err"] == 0
+                and st200["samples"] == len(sig200)
+                and st200["beats"] == exp200
+                and len(r200) == exp200
             )
             stress_res = {
                 "expected_beats": exp200,
@@ -527,8 +493,10 @@ def main():
             )
 
         all_beats = []
+        all_blocks = []
+        expected_blocks = 0
         per_rec_parity = {}
-        ram_stats_last = {}
+        ram_by_record = {}
         pooled_gt_cls = []
         pooled_probs = []
         pooled_preds = []
@@ -547,9 +515,11 @@ def main():
             client.reset_stream(settle_samples=settle)
             t_start = time.time()
             dev_beats = client.stream_signal(raw, block_size=args.block_size, realtime=args.realtime)
+            all_blocks.extend(client.block_times)
+            expected_blocks += math.ceil(len(raw) / args.block_size)
             elapsed_s = time.time() - t_start
             st = client.get_stats()
-            ram_stats_last = st
+            ram_by_record[str(rec_id)] = st
 
             py_r, py_rr, fp32_logits, fp32_preds, ppq_logits, ppq_preds = run_python_reference(
                 raw, settle, w_rr, logit_diff_th, fp32_model=fp32_model, ppq_executor=ppq_executor
@@ -569,9 +539,9 @@ def main():
                 "n_beats_dev": int(len(dev_r)),
                 "exact_r_match": same_r,
                 "max_rr_err": max_rr_err,
-                "crc_err": st.get("crc_err", 0),
-                "drop_uf": st.get("drop_uf", 0),
-                "drop_qf": st.get("drop_qf", 0),
+                "crc_err": st["crc_err"],
+                "drop_uf": st["drop_uf"],
+                "drop_qf": st["drop_qf"],
             }
             if fp32_logits is not None and same_r and len(dev_logits):
                 d_fp32 = np.abs(dev_logits - fp32_logits)
@@ -590,7 +560,9 @@ def main():
             gt_pos, _, gt_cls = filter_valid_annotations(ann_s, ann_sym, len(raw), start_exclude=settle, end_exclude=720)
             m150 = match_detections_to_gt(gt_pos, dev_r, tolerance_samples=54, expected_offset=2, sig_len=len(raw), start_exclude=settle, end_exclude=720)
             pooled_total_gt_non_n += int(np.sum(gt_cls > 0))
-            if len(m150.matched_det_idx):
+            rec_entry["det_se_150ms"] = round(m150.sensitivity, 5)
+            rec_entry["det_ppv_150ms"] = round(m150.ppv, 5)
+            if len(m150.matched_det_idx) and not args.dry_run:
                 gt_m = gt_cls[m150.matched_gt_idx]
                 y2_m = (gt_m > 0).astype(int)
                 pr_m = dev_preds[m150.matched_det_idx]
@@ -601,13 +573,14 @@ def main():
                 pooled_preds.append(pr_m)
                 pooled_rec_ids.append(np.full(len(gt_m), rec_id, dtype=int))
 
-                rec_entry["det_se_150ms"] = round(m150.sensitivity, 5)
-                rec_entry["det_ppv_150ms"] = round(m150.ppv, 5)
                 rec_entry["clf_tp"] = int(np.sum((y2_m == 1) & (pr_m == 1)))
                 rec_entry["clf_fn"] = int(np.sum((y2_m == 1) & (pr_m == 0)))
                 rec_entry["clf_tn"] = int(np.sum((y2_m == 0) & (pr_m == 0)))
                 rec_entry["clf_fp"] = int(np.sum((y2_m == 0) & (pr_m == 1)))
 
+            if not args.dry_run:
+                rec_entry["detector_fp_non_n"] = int(dev_preds[m150.unmatched_det_idx].sum())
+            rec_entry["stream_complete"] = st.get("samples") == len(raw) and st.get("beats") == len(dev_beats)
             per_rec_parity[str(rec_id)] = rec_entry
             for b in dev_beats:
                 b["record_id"] = rec_id
@@ -623,17 +596,20 @@ def main():
                 msg += f" | agree_fp32={rec_entry['label_agree_vs_fp32_pct']:.2f}%"
             print(msg, flush=True)
 
-        link.close()
     finally:
+        if link is not None:
+            link.close()
         if tmpdir_ctx is not None:
             tmpdir_ctx.cleanup()
 
     # Aggregate Latency (D3) & RAM (D4) & Parity (E3-E4)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    prefix = "dryrun_" if args.dry_run else args.out_prefix
+    prefix = ("dryrun_" if args.dry_run else "") + args.out_prefix
 
-    if all_beats:
+    if per_rec_parity:
         def stats_ms(arr_us):
+            if len(arr_us) == 0:
+                return dict.fromkeys(("median_ms", "p95_ms", "max_ms", "mean_ms"))
             a = np.asarray(arr_us, dtype=np.float64) / 1000.0
             return {
                 "median_ms": round(float(np.median(a)), 4),
@@ -642,32 +618,19 @@ def main():
                 "mean_ms": round(float(np.mean(a)), 4),
             }
 
-        t_filt = [b["t_filt_us"] for b in all_beats]
-        t_det = [b["t_det_us"] for b in all_beats]
-        t_win = [b["t_win_us"] for b in all_beats]
-        t_inf = [b["t_inf_us"] for b in all_beats]
-        t_comp = [b["t_filt_us"] + b["t_det_us"] + b["t_win_us"] + b["t_inf_us"] for b in all_beats]
-        # L1 end-to-end latency from R-peak to classification output:
-        # max(161 post-R wait, det_at - r_pos) samples converted to ms + compute time
-        l1_ms = [
-            max(161.0, float(b["det_at"] - b["r_pos"])) * 1000.0 / 360.0 + (b["t_inf_us"] + b["t_win_us"]) / 1000.0
-            for b in all_beats
-        ]
-
-        lat_rows = [
-            {"stage": "filter_block_360", **stats_ms(t_filt)},
-            {"stage": "detector_block_360", **stats_ms(t_det)},
-            {"stage": "window_zscore_block", **stats_ms(t_win)},
-            {"stage": "m3_infer_plus_rr_head", **stats_ms(t_inf)},
-            {"stage": "total_compute_per_beat_block", **stats_ms(t_comp)},
-            {
-                "stage": "L1_end_to_end_from_R",
-                "median_ms": round(float(np.median(l1_ms)), 3),
-                "p95_ms": round(float(np.percentile(l1_ms, 95)), 3),
-                "max_ms": round(float(np.max(l1_ms)), 3),
-                "mean_ms": round(float(np.mean(l1_ms)), 3),
-            },
-        ]
+        lat_rows = [{"stage": "inference_per_beat", **stats_ms([b["t_inf_us"] for b in all_beats])}]
+        block_timings_complete = bool(all_blocks) and len(all_blocks) == expected_blocks
+        compute_pct = None
+        if block_timings_complete:
+            samples, filt, det, win, infer = np.asarray(all_blocks, dtype=np.float64).T
+            compute_us = filt + det + win + infer
+            compute_pct = float(100 * compute_us.sum() / (samples.sum() * 1e6 / 360))
+            for stage, times in (("filter_per_block", filt), ("detector_per_block", det),
+                                 ("window_per_block", win), ("stage_compute_per_block", compute_us)):
+                lat_rows.append({"stage": stage, **stats_ms(times)})
+        if args.realtime:
+            lat_rows.append({"stage": "scheduled_R_to_host_label_including_transport",
+                             **stats_ms([b["replay_latency_us"] for b in all_beats])})
         lat_csv = OUT_DIR / f"{prefix}d_latency.csv"
         with open(lat_csv, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=["stage", "median_ms", "p95_ms", "max_ms", "mean_ms"])
@@ -676,7 +639,9 @@ def main():
 
         ram_json = OUT_DIR / f"{prefix}d_ram.json"
         with open(ram_json, "w", encoding="utf-8") as f:
-            json.dump({"generated_at": datetime.now().isoformat(), "mode": mode_tag, "baud": args.baud, "stats": ram_stats_last}, f, indent=2)
+            peak = max(ram_by_record.values(), key=lambda record: record["peak_sram"])
+            json.dump({"generated_at": datetime.now().isoformat(), "mode": mode_tag, "baud": args.baud,
+                       "stats": peak, "per_record": ram_by_record}, f, indent=2)
 
         pooled_parity = {}
         if pooled_ppq_agree:
@@ -696,6 +661,17 @@ def main():
                 pooled_total_gt_non_n,
             )
 
+            extra_fp = sum(r["detector_fp_non_n"] for r in per_rec_parity.values())
+            predicted = pooled_aami["tp"] + pooled_aami["fp"] + extra_fp
+            pooled_aami["precision_non_n_e2e"] = pooled_aami["tp"] / predicted if predicted else None
+        parity_ok = all(r["exact_r_match"] and r["stream_complete"]
+                        and not (r["crc_err"] or r["drop_uf"] or r["drop_qf"])
+                        and (r["n_beats_py"] == 0 or (
+                            r["max_rr_err"] < 1e-4 and (args.dry_run or (
+                                r.get("label_agree_vs_ppq_pct", 0) >= 99.9 and
+                                r.get("max_logit_diff_vs_ppq", float("inf")) < 0.05))))
+                        for r in per_rec_parity.values())
+
         parity_json = OUT_DIR / f"{prefix}e_esp32_parity.json"
         with open(parity_json, "w", encoding="utf-8") as f:
             json.dump(
@@ -706,9 +682,14 @@ def main():
                     "n_total_beats": len(all_beats),
                     "stress_200bpm": stress_res,
                     "pooled_parity": pooled_parity,
+                    "parity_pass": parity_ok,
                     "pooled_aami_metrics": pooled_aami,
                     "per_record": per_rec_parity,
                     "latency_summary": lat_rows,
+                    "block_size": args.block_size,
+                    "timed_blocks": len(all_blocks),
+                    "expected_blocks": expected_blocks,
+                    "stage_compute_pct_of_signal_duration": compute_pct,
                 },
                 f,
                 indent=2,
@@ -718,6 +699,10 @@ def main():
             print(f"[Pooled Parity] {pooled_parity}", flush=True)
         if pooled_aami:
             print(f"[Pooled AAMI] {pooled_aami}", flush=True)
+
+
+    if (per_rec_parity and not parity_ok) or (stress_res and not stress_res["pass"]):
+        raise SystemExit("Replay verification failed")
 
 
 if __name__ == "__main__":

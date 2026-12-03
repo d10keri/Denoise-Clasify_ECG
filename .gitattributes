@@ -1,0 +1,3 @@
+*.native binary
+*.espdl binary
+esp32s3/ecg_streaming/esp-dl-qemu.patch text eol=lf

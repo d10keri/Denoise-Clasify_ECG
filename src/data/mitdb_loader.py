@@ -2,6 +2,7 @@
 mitdb_loader.py
 Tải signal và annotation từ MIT-BIH Arrhythmia Database.
 """
+import os
 import wfdb
 import numpy as np
 from pathlib import Path
@@ -16,16 +17,23 @@ ALL_RECORDS = [
     222, 223, 228, 230, 231, 232, 233, 234
 ]
 
+MITDB_PATH = r"C:\d2l-en\data\ECG_Project_Data\mitdb"
+
+
+def mitdb_directory():
+    return Path(os.environ.get("MITDB_PATH", MITDB_PATH))
+
+
 def load_record(record_id: int, channel_idx: int = 0,
                 source: str = "local",
-                local_path: str = r"C:\d2l-en\data\ECG_Project_Data\mitdb"
+                local_path: str = None
                 ) -> Tuple[np.ndarray, np.ndarray, list]:
     """
     Load 1 record: signal (channel_idx) + annotation.
 
     Args:
         record_id:   int, ví dụ 100
-        channel_idx: 0 = MLII (default)
+        channel_idx: kênh 0 theo mặc định (thường là MLII)
         source:      'local' (default) hoặc 'physionet'
         local_path:  Path đến thư mục chứa .hea/.dat/.atr
     Returns:
@@ -40,11 +48,11 @@ def load_record(record_id: int, channel_idx: int = 0,
         ann    = wfdb.rdann  (rec_str, 'atr', pn_dir='mitdb')
     else:
         # Local source — ✓ path đã xác nhận
-        rec_path = Path(local_path) / rec_str
+        rec_path = (mitdb_directory() if local_path is None else Path(local_path)) / rec_str
         record   = wfdb.rdrecord(str(rec_path))
         ann      = wfdb.rdann  (str(rec_path), 'atr')
     
-    signal      = record.p_signal[:, channel_idx]  # MLII
+    signal      = record.p_signal[:, channel_idx]
     ann_samples = ann.sample
     ann_symbols = ann.symbol
     
@@ -53,7 +61,7 @@ def load_record(record_id: int, channel_idx: int = 0,
 
 def iter_records(record_ids: list, channel_idx: int = 0,
                  source: str = "local",
-                 local_path: str = r"C:\d2l-en\data\ECG_Project_Data\mitdb") -> Generator:
+                 local_path: str = None) -> Generator:
     """Iterate qua danh sách records, yield từng record."""
     for rec_id in record_ids:
         signal, ann_samples, ann_symbols = load_record(

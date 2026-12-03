@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-12-04T00:04:21.769732",
+  "mode": "dry_run_sim",
+  "baud": 921600,
+  "stats": {
+    "beats": 17,
+    "samples": 5400,
+    "frames_ok": 455,
+    "crc_err": 0,
+    "drop_uf": 0,
+    "drop_qf": 0,
+    "heap_boot": 300000,
+    "heap_free": 250000,
+    "heap_min": 240000,
+    "peak_sram": 60000,
+    "model_ram": 52000
+  },
+  "per_record": {
+    "200": {
+      "beats": 17,
+      "samples": 5400,
+      "frames_ok": 455,
+      "crc_err": 0,
+      "drop_uf": 0,
+      "drop_qf": 0,
+      "heap_boot": 300000,
+      "heap_free": 250000,
+      "heap_min": 240000,
+      "peak_sram": 60000,
+      "model_ram": 52000
+    }
+  }
+}

@@ -5,6 +5,8 @@ __pycache__/
 # Large generated datasets & caches
 data/processed_causal/*.npz
 results/streaming/e2_test_cache.npz
+results/streaming/quant_candidates/*
+!results/streaming/quant_candidates/selection_val.json
 esp32s3/quant_m3/*.ppq.pt
 esp32s3/quant_m3/*.info
 esp32s3/quant_m3/calib_m3_causal.npy

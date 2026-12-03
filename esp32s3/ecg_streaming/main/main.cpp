@@ -214,6 +214,10 @@ static size_t engine_process_block(
 
         e->total_beats++;
     }
+    if (print_beats) {
+        printf("BLOCK,%u,%lld,%lld,%lld\n", (unsigned)n, (long long)t_filt_us,
+               (long long)t_det_us, (long long)t_win_us);
+    }
     return nb;
 }
 
@@ -329,7 +333,11 @@ extern "C" void app_main(void)
         return;
     }
 
-    run_builtin_selftest(&g_eng);
+    if (!run_builtin_selftest(&g_eng)) {
+        printf("FATAL=selftest_failed\n");
+        fflush(stdout);
+        return;
+    }
 
 #if ECG_BOOT_SELFTEST_EXIT
     printf("ECG_STREAMING_QEMU_PREFLIGHT_DONE\n");
@@ -338,7 +346,7 @@ extern "C" void app_main(void)
 #endif
 
     // Reset state cleanly before entering interactive PC UART replay loop
-    engine_reset_state(&g_eng, 0);
+    engine_reset_state(&g_eng, SELFTEST_SETTLE_SAMPLES);
     init_serial_rx();
 
     ecg_proto_parser_t parser;

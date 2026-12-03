@@ -1,5 +1,7 @@
 # Báo cáo Giai đoạn C — Detector R Pan–Tompkins & Đánh giá E2 (P2)
 
+> Bảng lịch sử dùng DS2 gồm 22 record và cập nhật RR cả trong giai đoạn khởi động. Kết quả dùng để so sánh phần cứng hiện được [đóng băng trên 21 record với khởi động RR như firmware](../../reports/m3_freeze.md).
+
 **Ngày:** 28/11/2026  
 **Kế hoạch tham chiếu:** [streaming_preprocessing_plan.md](../../plan/streaming_preprocessing_plan.md) (Giai đoạn C: C1–C8)
 

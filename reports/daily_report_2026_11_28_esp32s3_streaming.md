@@ -1,5 +1,7 @@
 # Báo cáo Tổng hợp Quá trình Thực hiện & Kết quả — Ngày 28/11/2026
 
+> **Cập nhật khi đóng băng M3.** Các bảng dưới đây ghi lại thí nghiệm ngày 28/11. Số trên 22 record là kết quả host. Replay silicon bao phủ 4 record. L1 khoảng 454 ms là ước tính và cách gộp thời gian theo beat chưa đủ để xác định tải CPU. Dùng [mốc M3 theo bệnh nhân và cách đo firmware](m3_freeze.md) cho các so sánh mới.
+
 > **Phạm vi:** Toàn bộ quá trình chuyển đổi dự án phân loại ECG từ mô hình chạy offline (`filtfilt` + annotation R trên PC) sang **hệ thống streaming đầu-cuối trên phần cứng ESP32-S3 thật** (`Raw ECG 360 Hz → Causal SOS → Pan–Tompkins R-Peak → Ring Buffer/Z-score + 3 đặc trưng RR nhân quả → M3 ESP-DL w8a16 + RR head`).  
 > **Thời gian thực hiện:** `28/11/2026`, từ `16:39` đến `23:34` (~7 giờ liên tục).  
 > **Base Git Commit:** `23c68ec26f641840331e9eabe6550192aea5c612` (cùng toàn bộ mã nguồn, checkpoint, firmware và log đo tạo mới sau commit này).  

@@ -5,8 +5,7 @@ on data/processed_causal across seeds 42, 43, 44 (40 epochs) using pure weighted
 matching M1_noKD recipe: AdamW lr=1e-3, wd=1e-3, CosineAnnealingLR, waveform augmentation,
 plus mild Gaussian jitter sigma=0.015 on RR features during training for detector-jitter robustness).
 
-Saves checkpoints to: checkpoints/cnn1d_binary_dsB_rr_causal_best_seed{42,43,44}.pt
-and histories to: results/streaming/m3_causal_rr/history_seed{42,43,44}.json.
+New training runs use checkpoints/m3_experiments and results/streaming/m3_experiments.
 """
 import argparse
 import json
@@ -29,8 +28,8 @@ from src.streaming.rr_features import compute_causal_rr_features
 from train_cnn1d_binary_ds_kd import CFG, augment_ecg_batch, compute_binary_metrics, set_seed
 
 CAUSAL_DATA_DIR = ROOT / "data" / "processed_causal"
-CKPT_DIR = ROOT / "checkpoints"
-RESULTS_DIR = ROOT / "results" / "streaming" / "m3_causal_rr"
+CKPT_DIR = ROOT / "checkpoints" / "m3_experiments"
+RESULTS_DIR = ROOT / "results" / "streaming" / "m3_experiments"
 
 
 class ECGBinaryRRDataset(Dataset):

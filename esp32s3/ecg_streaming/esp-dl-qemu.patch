@@ -1,0 +1,65 @@
+--- a/dl/base/dl_base_avg_pool2d.cpp
++++ b/dl/base/dl_base_avg_pool2d.cpp
+@@ -104,7 +104,7 @@
+     } else {
+         avgpool2d_hwc_sum(buffer_ptr, input_ptr, args);
+     }
+-#elif CONFIG_PIE_V1_BOOST
++#elif CONFIG_PIE_V1_BOOST && !(defined(DL_QEMU_AVOID_ST_QACC) && DL_QEMU_AVOID_ST_QACC)
+     if constexpr (std::is_same_v<feature_t, int8_t>) {
+         // TIE728 s8 QACC accumulates 16 lanes x 20-bit (signed, saturating). Accumulating the raw
+         // sum (multiplier = 1) is exact as long as |sum| <= 2^19 - 1, i.e. 128 * area <= 2^19 - 1.
+--- a/dl/module/include/dl_module_gemm.hpp
++++ b/dl/module/include/dl_module_gemm.hpp
+@@ -115,7 +115,51 @@
+             return;
+         }
+         if (task_size == 1) { // single task
++#if defined(DL_QEMU_GEMM_SCALAR_FALLBACK) && DL_QEMU_GEMM_SCALAR_FALLBACK
++            const auto &a0 = m_args.get_args(0);
++            if (a0.output_height == 1 && a0.output_width == 1 && a0.output_channel < 8 && a0.mac_shift >= 0) {
++                const int64_t *b = (const int64_t *)a0.bias_element;
++                const int shift = a0.mac_shift;
++                const int64_t round_add = (shift > 0) ? (1LL << (shift - 1)) : 0;
++                for (int n = 0; n < a0.output_channel; n++) {
++                    int64_t acc = b ? b[n] : 0;
++                    if (quant_type == QUANT_TYPE_SYMM_8BIT) {
++                        const int8_t *x = (const int8_t *)a0.input_element;
++                        const int8_t *w = (const int8_t *)a0.filter_element + n * a0.input_channel;
++                        for (int c = 0; c < a0.input_channel; c++) {
++                            acc += (int64_t)x[c] * (int64_t)w[c];
++                        }
++                    } else if (quant_type == QUANT_TYPE_SYMM_W8A16) {
++                        const int16_t *x = (const int16_t *)a0.input_element;
++                        const int8_t *w = (const int8_t *)a0.filter_element + n * a0.input_channel;
++                        for (int c = 0; c < a0.input_channel; c++) {
++                            acc += (int64_t)x[c] * (int64_t)w[c];
++                        }
++                    } else if (quant_type == QUANT_TYPE_SYMM_16BIT) {
++                        const int16_t *x = (const int16_t *)a0.input_element;
++                        const int16_t *w = (const int16_t *)a0.filter_element + n * a0.input_channel;
++                        for (int c = 0; c < a0.input_channel; c++) {
++                            acc += (int64_t)x[c] * (int64_t)w[c];
++                        }
++                    }
++                    int64_t v = (shift > 0) ? ((acc + round_add) >> shift) : acc;
++                    if (this->activation == ReLU && v < 0) v = 0;
++                    if (quant_type == QUANT_TYPE_SYMM_8BIT) {
++                        if (v > 127) v = 127;
++                        if (v < -128) v = -128;
++                        ((int8_t *)a0.output_element)[n] = (int8_t)v;
++                    } else {
++                        if (v > 32767) v = 32767;
++                        if (v < -32768) v = -32768;
++                        ((int16_t *)a0.output_element)[n] = (int16_t)v;
++                    }
++                }
++            } else {
++                forward_args((void *)&m_args.get_args(0));
++            }
++#else
+             forward_args((void *)&m_args.get_args(0));
++#endif
+         } else if (task_size == 2) { // multi task, use semaphore to maintain synchronization.
+             module_forward_dual_core(this, (void *)&m_args.get_args(0), (void *)&m_args.get_args(1));
+         } else {

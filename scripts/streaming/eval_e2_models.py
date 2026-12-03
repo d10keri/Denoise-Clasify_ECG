@@ -37,10 +37,26 @@ from src.streaming.eval_matching import filter_valid_annotations, match_detectio
 from src.streaming.pan_tompkins import PanTompkinsConfig, PanTompkinsDetector
 from src.streaming.pipeline import StreamingPipeline
 from src.streaming.rr_features import StreamingRRTracker, compute_causal_rr_features
+from scripts.streaming.frozen_m3 import patient_test_records
 
 SEEDS = [42, 43, 44]
 SPLIT_CFG = ROOT / "configs" / "streaming" / "detector_split.yaml"
-OUT_JSON = ROOT / "results" / "streaming" / "c6_e2_eval.json"
+OUT_JSON = ROOT / "results" / "streaming" / "m3_freeze" / "e2_comparison.json"
+
+
+def stream_m3_inputs(raw, settle_samples, fs=360.0, pt_cfg=None):
+    """Match the firmware wire format, reset, windowing and RR update order."""
+    cfg = ExperimentConfig(
+        name="e2_stream", block_size=360,
+        filter=FilterConfig(type="causal_sos", fs=fs, init_mode="step"),
+        detector=DetectorConfig(type="pan_tompkins"),
+        window=WindowConfig(settle_samples=settle_samples, max_lookback=768),
+    )
+    pipe = StreamingPipeline(cfg, detector=PanTompkinsDetector(pt_cfg or PanTompkinsConfig()), classifier=None)
+    res = pipe.run_record(raw.astype(np.float32).astype(np.float64))
+    tracker = StreamingRRTracker(fs=fs, history_k=8)
+    rr = np.asarray([tracker.update(int(r)) for r in res.r_positions], dtype=np.float32).reshape(-1, 3)
+    return res, rr
 
 
 def build_e2_dataset(record_ids: list, rules: dict, pt_cfg: PanTompkinsConfig):
@@ -51,17 +67,9 @@ def build_e2_dataset(record_ids: list, rules: dict, pt_cfg: PanTompkinsConfig):
     end_exc = int(rules["end_exclude_samples"])
     offset = int(rules["causal_filter_offset_samples"])
 
-    pipe_cfg = ExperimentConfig(
-        name="e2_stream",
-        block_size=360,
-        filter=FilterConfig(type="causal_sos", lowcut_hz=0.5, highcut_hz=60.0, fs=fs, order=4, init_mode="step"),
-        detector=DetectorConfig(type="pan_tompkins"),
-        window=WindowConfig(before_r=99, after_r=161, zscore_eps=1e-8, settle_samples=0, max_lookback=512),
-    )
-
     m_X, m_RR, m_y5, m_rec, m_gt_pos = [], [], [], [], []
     fp_X, fp_RR, fp_rec = [], [], []
-    fn_y5_list = []
+    fn_y5_list, fn_records, valid_seconds = [], [], {}
 
     for rec_id in record_ids:
         raw, ann_s, ann_sym = load_record(rec_id)
@@ -69,13 +77,8 @@ def build_e2_dataset(record_ids: list, rules: dict, pt_cfg: PanTompkinsConfig):
             ann_s, ann_sym, len(raw), start_exclude=start_exc, end_exclude=end_exc
         )
 
-        det = PanTompkinsDetector(pt_cfg)
-        pipe = StreamingPipeline(pipe_cfg, detector=det, classifier=None)
-        res = pipe.run_record(raw, block_size=360)
-
-        # Compute online causal RR features strictly from ALL emitted detector R-peaks in chronological order
-        tracker = StreamingRRTracker(fs=fs, history_k=8)
-        det_rr = np.stack([tracker.update(int(rp)) for rp in res.r_positions], axis=0) if len(res.r_positions) else np.empty((0, 3), dtype=np.float32)
+        res, det_rr = stream_m3_inputs(raw, start_exc, fs, pt_cfg)
+        valid_seconds[rec_id] = max(0, len(raw) - start_exc - end_exc) / fs
 
         match = match_detections_to_gt(
             gt_pos, res.r_positions, tolerance_samples=tol, expected_offset=offset,
@@ -96,6 +99,7 @@ def build_e2_dataset(record_ids: list, rules: dict, pt_cfg: PanTompkinsConfig):
 
         if len(match.unmatched_gt_idx) > 0:
             fn_y5_list.append(gt_cls[match.unmatched_gt_idx])
+            fn_records.extend([rec_id] * len(match.unmatched_gt_idx))
 
     fn_y5 = np.concatenate(fn_y5_list) if fn_y5_list else np.empty((0,), dtype=np.int32)
     return {
@@ -109,6 +113,8 @@ def build_e2_dataset(record_ids: list, rules: dict, pt_cfg: PanTompkinsConfig):
         "RR_fp": np.vstack(fp_RR).astype(np.float32) if fp_RR else np.empty((0, 3), dtype=np.float32),
         "rec_fp": np.concatenate(fp_rec).astype(np.int32) if fp_rec else np.empty((0,), dtype=np.int32),
         "fn_y5": fn_y5,
+        "rec_fn": np.asarray(fn_records, dtype=np.int32),
+        "valid_seconds": valid_seconds,
         "fn_counts_by_class": {CLASS_NAMES[c]: int(np.sum(fn_y5 == c)) for c in range(5)},
         "n_fp": int(sum(len(a) for a in fp_rec)),
         "n_fn": int(len(fn_y5)),
@@ -255,9 +261,9 @@ def main():
 
     rules = cfg["evaluation_rules"]
     pt_cfg = PanTompkinsConfig()
-    test_records = [int(r) for r in cfg["test_records"]]
 
-    print("Building E2 streaming dataset on TEST (22 records)...", flush=True)
+    test_records = patient_test_records(cfg)
+    print(f"Building E2 streaming dataset on TEST ({len(test_records)} records)...", flush=True)
     e2_test = build_e2_dataset(test_records, rules, pt_cfg)
     print(
         f"E2 TEST: matched={len(e2_test['y2_matched'])}, detector_FP={e2_test['n_fp']}, "
@@ -331,20 +337,22 @@ def main():
             p_e2_list.append(p_e2)
             th_list.append(th)
 
-        def _agg(d):
+        def _agg(d, *, include_detector):
             keys = [
-                "pr_auc", "auroc", "recall_non_n_matched", "recall_non_n_e2e",
+                "pr_auc", "auroc", "recall_non_n_matched",
                 "specificity_n_matched", "subclass_S_all", "subclass_S_no232",
                 "subclass_S_macro_no232", "s_auroc_no232", "subclass_V", "subclass_F",
-                "detector_fp_classified_non_n",
             ]
+            if include_detector:
+                keys.extend(("recall_non_n_e2e", "detector_fp_classified_non_n"))
             return {
                 k: {"mean": float(np.mean([d[str(s)][k] for s in SEEDS])), "std": float(np.std([d[str(s)][k] for s in SEEDS], ddof=0))}
                 for k in keys
             }
 
-        e1_sum = _agg(per_seed_e1)
-        e2_sum = _agg(per_seed_e2)
+        # E1 predictions here cover only the annotation beats matched by the E2 detector.
+        e1_sum = _agg(per_seed_e1, include_detector=False)
+        e2_sum = _agg(per_seed_e2, include_detector=True)
         boot = record_bootstrap_e2_minus_e1(
             e2_test["rec_matched"], e2_test["y2_matched"], p_e1_list, p_e2_list, th_list, n_boot=args.n_boot
         )

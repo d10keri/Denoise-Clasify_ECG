@@ -1,0 +1,91 @@
+{
+  "generated_at": "2026-12-03T23:52:09.719685",
+  "seed": 44,
+  "val_youden_j_th": 0.72,
+  "calib_samples": 800,
+  "e2_val_matched_beats": 9785,
+  "fp32_ref": {
+    "pr_auc": 0.5999781532893809,
+    "auroc": 0.8851694821953963,
+    "recall_non_n_matched": 0.88268156424581,
+    "recall_non_n_e2e": 0.8571428571428571,
+    "specificity_n": 0.7351624382964068,
+    "s_auroc_no232": 0.6661732869887017,
+    "s_rec_all": 0.5088757396449705,
+    "s_rec_no232": 0.5088757396449705,
+    "v_rec": 0.9595050618672666,
+    "f_rec": 0.5333333333333333
+  },
+  "candidates": {
+    "m3_b_int16": {
+      "description": "Full INT16 (w16a16)",
+      "espdl_path": "results/streaming/quant_candidates/m3_b_int16.espdl",
+      "size_kb": 72.41,
+      "metrics_e2_val": {
+        "pr_auc": 0.59992690762125,
+        "auroc": 0.8851429206036076,
+        "recall_non_n_matched": 0.88268156424581,
+        "recall_non_n_e2e": 0.8571428571428571,
+        "specificity_n": 0.7350476409137872,
+        "s_auroc_no232": 0.6661345683448596,
+        "s_rec_all": 0.5088757396449705,
+        "s_rec_no232": 0.5088757396449705,
+        "v_rec": 0.9595050618672666,
+        "f_rec": 0.5333333333333333,
+        "agree_vs_fp32_pct": 99.98978027593255,
+        "max_abs_logit_diff": 0.006449103355407715,
+        "cosine_vs_fp32": 0.9999997615814209
+      },
+      "delta_pr_auc_vs_fp32": -5.1e-05,
+      "delta_s_no232_pct_vs_fp32": 0.0,
+      "gate_s2_pass": true
+    },
+    "m3_c_w8a16": {
+      "description": "8-bit Weights + 16-bit Activations (w8a16)",
+      "espdl_path": "results/streaming/quant_candidates/m3_c_w8a16.espdl",
+      "size_kb": 45.97,
+      "metrics_e2_val": {
+        "pr_auc": 0.6036941377635885,
+        "auroc": 0.8856151504326707,
+        "recall_non_n_matched": 0.8817504655493482,
+        "recall_non_n_e2e": 0.85623869801085,
+        "specificity_n": 0.7350476409137872,
+        "s_auroc_no232": 0.6712501842531954,
+        "s_rec_all": 0.514792899408284,
+        "s_rec_no232": 0.514792899408284,
+        "v_rec": 0.9572553430821147,
+        "f_rec": 0.5333333333333333,
+        "agree_vs_fp32_pct": 99.52989269289729,
+        "max_abs_logit_diff": 0.3130229115486145,
+        "cosine_vs_fp32": 0.9995735287666321
+      },
+      "delta_pr_auc_vs_fp32": 0.003716,
+      "delta_s_no232_pct_vs_fp32": 0.592,
+      "gate_s2_pass": true
+    },
+    "m3_c3": {
+      "description": "Mixed INT16 (Stem+Gemm) + INT8 (DS blocks)",
+      "espdl_path": "results/streaming/quant_candidates/m3_c3.espdl",
+      "size_kb": 44.12,
+      "metrics_e2_val": {
+        "pr_auc": 0.5997155587211853,
+        "auroc": 0.8853669037649481,
+        "recall_non_n_matched": 0.8854748603351955,
+        "recall_non_n_e2e": 0.8598553345388789,
+        "specificity_n": 0.7136953277465273,
+        "s_auroc_no232": 0.6745487409987643,
+        "s_rec_all": 0.514792899408284,
+        "s_rec_no232": 0.514792899408284,
+        "v_rec": 0.9617547806524185,
+        "f_rec": 0.5333333333333333,
+        "agree_vs_fp32_pct": 97.36331119059786,
+        "max_abs_logit_diff": 2.078498125076294,
+        "cosine_vs_fp32": 0.9875199794769287
+      },
+      "delta_pr_auc_vs_fp32": -0.000263,
+      "delta_s_no232_pct_vs_fp32": 0.592,
+      "gate_s2_pass": false
+    }
+  },
+  "recommended_winner": "m3_c_w8a16"
+}

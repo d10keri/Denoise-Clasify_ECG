@@ -8,13 +8,14 @@ Quantize M3 waveform branch (export/m3_wave_seed44_fp32.onnx) using ESP-PPQ for 
 Calibration set is built STRICTLY from data/processed_causal/train.npz
 (600 stratified beats + 200 high-absmax non-N beats = 800 beats; zero VAL/TEST leakage).
 
-Evaluates all 3 quantized PPQ graphs (+ exact float32 W_rr @ x_rr head) on ALL 49,369 matched
-E2 TEST beats (causal SOS + Pan-Tompkins R + StreamingRRTracker), checks Gate S2:
+Evaluates all 3 quantized PPQ graphs (+ exact float32 W_rr @ x_rr head) on matched
+E2 validation beats (causal SOS + Pan-Tompkins R + StreamingRRTracker), checks Gate S2:
   - |Delta PR-AUC| <= 0.010 vs FP32
   - Label agreement with FP32 >= 99.0%
   - Delta S-Recall (excl. rec 232) >= -2.0 percentage points
-Outputs: esp32s3/quant_m3/*.espdl and results/streaming/s2_m3_quant_eval.json.
+Writes new candidates under results/streaming/quant_candidates.
 """
+import argparse
 import io
 import json
 import math
@@ -33,6 +34,7 @@ from torch.utils.data import DataLoader, TensorDataset
 from esp_ppq.api import QuantizationSettingFactory, espdl_quantize_onnx
 from esp_ppq.core import TargetPlatform
 from esp_ppq.executor import TorchExecutor
+from esp_ppq.parser.native import NativeExporter
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
@@ -42,23 +44,18 @@ from src.models.cnn1d_binary_ds_rr import CNN1DBinaryDSRR
 from src.streaming.pan_tompkins import PanTompkinsConfig
 
 SEED = 44
-ONNX_SRC = ROOT / "export" / f"m3_wave_seed{SEED}_fp32.onnx"
 S1_META = ROOT / "results" / "streaming" / "s1_m3_onnx_export.json"
 TRAIN_CAUSAL = ROOT / "data" / "processed_causal" / "train.npz"
-QUANT_DIR = ROOT / "esp32s3" / "quant_m3"
-E2_CACHE = ROOT / "results" / "streaming" / "e2_test_cache.npz"
-OUT_JSON = ROOT / "results" / "streaming" / "s2_m3_quant_eval.json"
+QUANT_DIR = ROOT / "results" / "streaming" / "quant_candidates"
+OUT_JSON = QUANT_DIR / "selection_val.json"
 
 
-def build_causal_calibration_set(out_path: Path) -> np.ndarray:
-    if out_path.exists():
-        arr = np.load(str(out_path))
-        if arr.shape == (800, 1, 260):
-            return arr.astype(np.float32)
-
-    d = np.load(str(TRAIN_CAUSAL), allow_pickle=False)
-    X = d["X"].astype(np.float32)
-    y = d["y"]
+def build_causal_calibration_set(out_path: Path, train_records) -> np.ndarray:
+    with np.load(TRAIN_CAUSAL, allow_pickle=False) as data:
+        if set(np.unique(data["record_ids"])) != set(train_records):
+            raise ValueError("Unexpected records in the M3 calibration source")
+        X = data["X"].astype(np.float32)
+        y = data["y"]
     rng = np.random.default_rng(42)
 
     # 600 stratified base: 300 N + 300 non-N
@@ -79,28 +76,6 @@ def build_causal_calibration_set(out_path: Path) -> np.ndarray:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     np.save(str(out_path), calib)
     return calib
-
-
-def load_or_build_e2_test():
-    if E2_CACHE.exists():
-        d = np.load(str(E2_CACHE), allow_pickle=False)
-        return {k: d[k] for k in d.files}
-
-    with open(ROOT / "configs" / "streaming" / "detector_split.yaml", "r", encoding="utf-8") as f:
-        cfg = yaml.safe_load(f)
-    e2 = build_e2_dataset([int(r) for r in cfg["test_records"]], cfg["evaluation_rules"], PanTompkinsConfig())
-    E2_CACHE.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(
-        str(E2_CACHE),
-        X_matched=e2["X_matched"],
-        RR_matched=e2["RR_matched"],
-        y5_matched=e2["y5_matched"],
-        y2_matched=e2["y2_matched"],
-        rec_matched=e2["rec_matched"],
-        gt_pos_matched=e2["gt_pos_matched"],
-        fn_y5=e2["fn_y5"],
-    )
-    return e2
 
 
 def eval_logits_e2(logits: np.ndarray, e2: dict, logit_diff_th: float, ref_preds: np.ndarray = None, ref_logits: np.ndarray = None) -> dict:
@@ -153,9 +128,14 @@ def infer_ppq_wave_logits(ppq_graph, X: np.ndarray, device: str = "cpu", batch_s
 
 def main():
     QUANT_DIR.mkdir(parents=True, exist_ok=True)
-    with open(S1_META, "r", encoding="utf-8") as f:
+    parser = argparse.ArgumentParser(description="Compare experimental quantization candidates on VAL")
+    parser.add_argument("--export-meta", type=Path, default=S1_META)
+    args = parser.parse_args()
+    with open(args.export_meta, "r", encoding="utf-8") as f:
         s1 = json.load(f)
 
+    if s1["seed"] != SEED or not s1["gate_s1_verify_500"]["pass"]:
+        parser.error("Select a seed 44 M3 export that passed the ONNX parity check")
     w_rr = np.array(s1["w_rr"], dtype=np.float32)
     th_val = float(s1["val_youden_j_th"])
     logit_diff_th = math.log(th_val / (1.0 - th_val))
@@ -167,8 +147,10 @@ def main():
     c3_int16_ops = stem_ops + gemm_ops
     print(f"C3 INT16 ops: {c3_int16_ops}", flush=True)
 
-    calib = build_causal_calibration_set(QUANT_DIR / "calib_m3_causal.npy")
-    e2 = load_or_build_e2_test()
+    cfg = yaml.safe_load((ROOT / "configs/streaming/detector_split.yaml").read_text(encoding="utf-8"))
+    calib = build_causal_calibration_set(QUANT_DIR / "calib_m3_causal.npy",
+                                         cfg["calibration_records"] + cfg["train_remaining_records"])
+    e2 = build_e2_dataset(cfg["val_records"], cfg["evaluation_rules"], PanTompkinsConfig())
     X_e2 = e2["X_matched"].astype(np.float32)
     RR_e2 = e2["RR_matched"].astype(np.float32)
     rr_delta = (RR_e2 @ w_rr.T).astype(np.float32)
@@ -189,7 +171,7 @@ def main():
     fp32_metrics = eval_logits_e2(fp32_logits, e2, logit_diff_th)
 
     print(
-        f"\n[FP32 Ref M3 Seed {SEED} @ E2 TEST ({len(X_e2)} beats)] "
+        f"\n[FP32 Ref M3 Seed {SEED} @ E2 VAL ({len(X_e2)} beats)] "
         f"PR-AUC={fp32_metrics['pr_auc']:.4f} | AUROC={fp32_metrics['auroc']:.4f} | "
         f"Rec(m/e2e)={fp32_metrics['recall_non_n_matched']*100:.2f}%/{fp32_metrics['recall_non_n_e2e']*100:.2f}% | "
         f"Spec={fp32_metrics['specificity_n']*100:.2f}% | S(no232)={fp32_metrics['s_rec_no232']*100:.1f}%",
@@ -220,14 +202,14 @@ def main():
         "seed": SEED,
         "val_youden_j_th": th_val,
         "calib_samples": int(len(calib)),
-        "e2_test_matched_beats": int(len(X_e2)),
+        "e2_val_matched_beats": int(len(X_e2)),
         "fp32_ref": fp32_metrics,
         "candidates": {},
     }
 
     log_buf = io.StringIO()
     for key, desc, q_type, n_bits, s_fn in configs:
-        shutil.copyfile(str(ONNX_SRC), str(working_onnx))
+        shutil.copyfile(str(ROOT / s1["onnx_path"]), str(working_onnx))
         espdl_path = QUANT_DIR / f"{key}.espdl"
         setting = s_fn() if s_fn is not None else None
 
@@ -253,11 +235,7 @@ def main():
             )
         log_buf.write(f"\n=== {key}: {desc} ===\n" + f_cap.getvalue())
 
-        # Save PPQ graph & evaluate on ALL 49,369 E2 TEST beats
-        try:
-            torch.save(ppq_graph, str(QUANT_DIR / f"{key}.ppq.pt"))
-        except Exception:
-            pass
+        NativeExporter().export(str(QUANT_DIR / f"{key}.native"), ppq_graph)
 
         q_wave_logits = infer_ppq_wave_logits(ppq_graph, X_e2, device="cpu", batch_size=512)
         q_full_logits = q_wave_logits + rr_delta
@@ -272,7 +250,7 @@ def main():
             "description": desc,
             "espdl_path": str(espdl_path.relative_to(ROOT)).replace("\\", "/"),
             "size_kb": size_kb,
-            "metrics_e2_test": qm,
+            "metrics_e2_val": qm,
             "delta_pr_auc_vs_fp32": round(d_pr, 6),
             "delta_s_no232_pct_vs_fp32": round(d_s, 3),
             "gate_s2_pass": gate_pass,

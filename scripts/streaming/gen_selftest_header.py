@@ -1,67 +1,31 @@
 """
 gen_selftest_header.py (Pre-board Step S4)
-Generate esp32s3/ecg_streaming/main/selftest_data.h containing:
+Verify esp32s3/ecg_streaming/main/selftest_data.h containing:
   - 15 seconds (5,400 samples) of raw MIT-BIH record 200 (contains N and V beats)
   - Exact Python M3 (m3_c_w8a16 PPQ + W_rr float32) reference (r_pos, pred, logit0, logit1)
     for every beat emitted after settle_samples = 1335.
 Used by firmware CMD_SELFTEST (and boot self-test in QEMU preflight S5).
 """
-import io
 import json
 import math
-import shutil
 import sys
-import tempfile
-from contextlib import redirect_stdout
 from pathlib import Path
 
 import numpy as np
 import torch
-from esp_ppq.api import espdl_quantize_onnx
-from esp_ppq.executor import TorchExecutor
-from torch.utils.data import DataLoader, TensorDataset
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 
 from src.data.mitdb_loader import load_record
-from src.streaming.config import DetectorConfig, ExperimentConfig, FilterConfig, WindowConfig
-from src.streaming.pan_tompkins import PanTompkinsConfig, PanTompkinsDetector
-from src.streaming.pipeline import StreamingPipeline
-from src.streaming.rr_features import StreamingRRTracker
+from scripts.streaming.frozen_m3 import load_wave_executor
+from scripts.streaming.eval_e2_models import stream_m3_inputs
 
 REC_ID = 200
 N_SAMPLES = 5400   # 15 seconds at 360 Hz
 SETTLE_SAMPLES = 1335
 OUT_H = ROOT / "esp32s3" / "ecg_streaming" / "main" / "selftest_data.h"
 S1_META = ROOT / "results" / "streaming" / "s1_m3_onnx_export.json"
-ONNX_SRC = ROOT / "export" / "m3_wave_seed44_fp32.onnx"
-CALIB_NPY = ROOT / "esp32s3" / "quant_m3" / "calib_m3_causal.npy"
-
-
-def build_live_ppq_graph():
-    calib = np.load(str(CALIB_NPY)).astype(np.float32)
-    dl = DataLoader(TensorDataset(torch.from_numpy(calib)), batch_size=32, shuffle=False)
-    with tempfile.TemporaryDirectory() as td:
-        tmp_onnx = Path(td) / "m3_wave.onnx"
-        shutil.copyfile(str(ONNX_SRC), str(tmp_onnx))
-        with redirect_stdout(io.StringIO()):
-            ppq_graph = espdl_quantize_onnx(
-                onnx_import_file=str(tmp_onnx),
-                espdl_export_file=str(Path(td) / "dummy.espdl"),
-                calib_dataloader=dl,
-                calib_steps=math.ceil(len(calib) / 32),
-                input_shape=[1, 1, 260],
-                target="esp32s3",
-                num_of_bits=16,
-                quant_type="w8a16",
-                collate_fn=lambda b: b[0].to("cpu"),
-                device="cpu",
-                error_report=False,
-                skip_export=True,
-                verbose=0,
-            )
-    return ppq_graph
 
 
 def main():
@@ -74,21 +38,8 @@ def main():
     raw, _, _ = load_record(REC_ID)
     seg = raw[:N_SAMPLES].astype(np.float32)
 
-    cfg = ExperimentConfig(
-        name="selftest",
-        block_size=360,
-        filter=FilterConfig(type="causal_sos", lowcut_hz=0.5, highcut_hz=60.0, fs=360.0, order=4, init_mode="step"),
-        detector=DetectorConfig(type="pan_tompkins"),
-        window=WindowConfig(before_r=99, after_r=161, zscore_eps=1e-8, settle_samples=SETTLE_SAMPLES, max_lookback=768),
-    )
-    pipe = StreamingPipeline(cfg, detector=PanTompkinsDetector(PanTompkinsConfig()), classifier=None)
-    res = pipe.run_record(seg.astype(np.float64), block_size=360)
-
-    rrt = StreamingRRTracker(fs=360.0, history_k=8)
-    rrs = np.stack([rrt.update(int(rp)) for rp in res.r_positions], axis=0)
-
-    ppq_graph = build_live_ppq_graph()
-    executor = TorchExecutor(graph=ppq_graph, device="cpu")
+    res, rrs = stream_m3_inputs(seg, SETTLE_SAMPLES)
+    executor = load_wave_executor()
     with torch.no_grad():
         xb = torch.from_numpy(res.X).float().unsqueeze(1)
         wave_logits = executor.forward(inputs=xb)[0].cpu().numpy().astype(np.float32)
@@ -131,9 +82,9 @@ def main():
     lines.append("#endif // ECG_SELFTEST_DATA_H")
     lines.append("")
 
-    OUT_H.parent.mkdir(parents=True, exist_ok=True)
-    OUT_H.write_text("\n".join(lines), encoding="utf-8")
-    print(f"Generated {OUT_H}: {N_SAMPLES} samples, {len(res.r_positions)} beats (non-N={int(np.sum(preds==1))}, N={int(np.sum(preds==0))})")
+    if OUT_H.read_text(encoding="utf-8") != "\n".join(lines):
+        raise ValueError("Regenerated vectors differ from the frozen firmware self-test")
+    print(f"Verified {OUT_H}: {N_SAMPLES} samples, {len(res.r_positions)} beats (non-N={int(np.sum(preds==1))}, N={int(np.sum(preds==0))})")
 
 
 if __name__ == "__main__":

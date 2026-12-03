@@ -1,6 +1,6 @@
 """
 splits.py
-Inter-patient split theo De Chazal 2004 (DS1/DS2 protocol).
+DS1/DS2 theo De Chazal 2004. DS2 gốc có record 202 cùng bệnh nhân với 201 ở DS1.
 """
 from typing import Dict, List
 
@@ -43,3 +43,19 @@ def get_split_records() -> Dict[str, List[int]]:
 def get_all_44_records() -> List[int]:
     """44 records hợp lệ (loại 4 paced records)."""
     return sorted(DS1 + DS2)
+
+
+def mitdb_patient(record):
+    # MIT-BIH Arrhythmia Database Directory: records 201 and 202 share a subject.
+    return 201 if int(record) == 202 else int(record)
+
+
+def check_patient_split(train, val, test):
+    seen = {}
+    for split, records in (("train", train), ("val", val), ("test", test)):
+        for record in records:
+            patient = mitdb_patient(record)
+            if patient in seen and seen[patient][0] != split:
+                other_split, other_record = seen[patient]
+                raise ValueError(f"MITDB patient {patient}: {other_split}/{other_record} and {split}/{record}")
+            seen[patient] = (split, int(record))

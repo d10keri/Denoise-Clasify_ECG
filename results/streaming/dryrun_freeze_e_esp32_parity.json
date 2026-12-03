@@ -1,0 +1,81 @@
+{
+  "generated_at": "2026-12-04T00:04:21.770733",
+  "mode": "dry_run_sim",
+  "baud": 921600,
+  "n_total_beats": 17,
+  "stress_200bpm": {
+    "expected_beats": 91,
+    "emitted_beats": 91,
+    "dropped_underflow": 0,
+    "dropped_queue_full": 0,
+    "crc_err": 0,
+    "pass": true
+  },
+  "pooled_parity": {},
+  "parity_pass": true,
+  "pooled_aami_metrics": null,
+  "per_record": {
+    "200": {
+      "n_samples": 5400,
+      "elapsed_wall_s": 15.0,
+      "n_beats_py": 17,
+      "n_beats_dev": 17,
+      "exact_r_match": true,
+      "max_rr_err": 4.887580871582031e-06,
+      "crc_err": 0,
+      "drop_uf": 0,
+      "drop_qf": 0,
+      "det_se_150ms": 1.0,
+      "det_ppv_150ms": 1.0,
+      "stream_complete": true
+    }
+  },
+  "latency_summary": [
+    {
+      "stage": "inference_per_beat",
+      "median_ms": 0.1,
+      "p95_ms": 0.1,
+      "max_ms": 0.1,
+      "mean_ms": 0.1
+    },
+    {
+      "stage": "filter_per_block",
+      "median_ms": 0.0,
+      "p95_ms": 0.0,
+      "max_ms": 0.0,
+      "mean_ms": 0.0
+    },
+    {
+      "stage": "detector_per_block",
+      "median_ms": 0.0,
+      "p95_ms": 0.0,
+      "max_ms": 0.0,
+      "mean_ms": 0.0
+    },
+    {
+      "stage": "window_per_block",
+      "median_ms": 0.0,
+      "p95_ms": 0.0,
+      "max_ms": 0.0,
+      "mean_ms": 0.0
+    },
+    {
+      "stage": "stage_compute_per_block",
+      "median_ms": 0.0,
+      "p95_ms": 0.1,
+      "max_ms": 0.1,
+      "mean_ms": 0.0113
+    },
+    {
+      "stage": "scheduled_R_to_host_label_including_transport",
+      "median_ms": 519.9183,
+      "p95_ms": 538.0007,
+      "max_ms": 542.5713,
+      "mean_ms": 507.8181
+    }
+  ],
+  "block_size": 36,
+  "timed_blocks": 150,
+  "expected_blocks": 150,
+  "stage_compute_pct_of_signal_duration": 0.011333333333333334
+}

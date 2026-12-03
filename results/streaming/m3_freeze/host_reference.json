@@ -1,0 +1,2411 @@
+{
+  "threshold": 0.72,
+  "records": {
+    "val": [
+      203,
+      220,
+      223,
+      230
+    ],
+    "patient_test": [
+      100,
+      103,
+      105,
+      111,
+      113,
+      117,
+      121,
+      123,
+      200,
+      210,
+      212,
+      213,
+      214,
+      219,
+      221,
+      222,
+      228,
+      231,
+      232,
+      233,
+      234
+    ],
+    "legacy_test": [
+      100,
+      103,
+      105,
+      111,
+      113,
+      117,
+      121,
+      123,
+      200,
+      202,
+      210,
+      212,
+      213,
+      214,
+      219,
+      221,
+      222,
+      228,
+      231,
+      232,
+      233,
+      234
+    ]
+  },
+  "pooled": {
+    "val": {
+      "fp32": {
+        "n_matched": 9785,
+        "total_gt_non_n": 1106,
+        "tp": 948,
+        "fn": 126,
+        "tn": 6404,
+        "fp": 2307,
+        "recall_matched": 0.88268,
+        "recall_e2e": 0.85714,
+        "specificity_n": 0.73516,
+        "precision_non_n": 0.29124,
+        "pr_auc": 0.60004,
+        "auroc": 0.88517,
+        "per_class": {
+          "N": {
+            "n": 8711,
+            "correct": 6404,
+            "rate": 0.73516
+          },
+          "S": {
+            "n": 169,
+            "correct": 86,
+            "rate": 0.50888
+          },
+          "V": {
+            "n": 889,
+            "correct": 853,
+            "rate": 0.95951
+          },
+          "F": {
+            "n": 15,
+            "correct": 8,
+            "rate": 0.53333
+          },
+          "Q": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          },
+          "S_no232": {
+            "n": 169,
+            "correct": 86,
+            "rate": 0.50888
+          }
+        },
+        "detector_fp_non_n": 13,
+        "detector_fn_non_n": 32,
+        "false_alarms_per_hour": 1160.09847,
+        "precision_e2e": 0.29009
+      },
+      "w8a16": {
+        "n_matched": 9785,
+        "total_gt_non_n": 1106,
+        "tp": 947,
+        "fn": 127,
+        "tn": 6403,
+        "fp": 2308,
+        "recall_matched": 0.88175,
+        "recall_e2e": 0.85624,
+        "specificity_n": 0.73505,
+        "precision_non_n": 0.29094,
+        "pr_auc": 0.60378,
+        "auroc": 0.88562,
+        "per_class": {
+          "N": {
+            "n": 8711,
+            "correct": 6403,
+            "rate": 0.73505
+          },
+          "S": {
+            "n": 169,
+            "correct": 87,
+            "rate": 0.51479
+          },
+          "V": {
+            "n": 889,
+            "correct": 851,
+            "rate": 0.95726
+          },
+          "F": {
+            "n": 15,
+            "correct": 8,
+            "rate": 0.53333
+          },
+          "Q": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          },
+          "S_no232": {
+            "n": 169,
+            "correct": 87,
+            "rate": 0.51479
+          }
+        },
+        "detector_fp_non_n": 13,
+        "detector_fn_non_n": 32,
+        "false_alarms_per_hour": 1160.59851,
+        "precision_e2e": 0.28978
+      },
+      "matched_label_agreement": 0.995299
+    },
+    "patient_test": {
+      "fp32": {
+        "n_matched": 47253,
+        "total_gt_non_n": 5365,
+        "tp": 4941,
+        "fn": 340,
+        "tn": 32530,
+        "fp": 9442,
+        "recall_matched": 0.93562,
+        "recall_e2e": 0.92097,
+        "specificity_n": 0.77504,
+        "precision_non_n": 0.34353,
+        "pr_auc": 0.78065,
+        "auroc": 0.9452,
+        "per_class": {
+          "N": {
+            "n": 41972,
+            "correct": 32530,
+            "rate": 0.77504
+          },
+          "S": {
+            "n": 1773,
+            "correct": 1576,
+            "rate": 0.88889
+          },
+          "V": {
+            "n": 3119,
+            "correct": 3001,
+            "rate": 0.96217
+          },
+          "F": {
+            "n": 382,
+            "correct": 358,
+            "rate": 0.93717
+          },
+          "Q": {
+            "n": 7,
+            "correct": 6,
+            "rate": 0.85714
+          },
+          "S_no232": {
+            "n": 394,
+            "correct": 218,
+            "rate": 0.5533
+          }
+        },
+        "detector_fp_non_n": 57,
+        "detector_fn_non_n": 84,
+        "false_alarms_per_hour": 904.74346,
+        "precision_e2e": 0.34217
+      },
+      "w8a16": {
+        "n_matched": 47253,
+        "total_gt_non_n": 5365,
+        "tp": 4935,
+        "fn": 346,
+        "tn": 32737,
+        "fp": 9235,
+        "recall_matched": 0.93448,
+        "recall_e2e": 0.91985,
+        "specificity_n": 0.77997,
+        "precision_non_n": 0.34827,
+        "pr_auc": 0.78111,
+        "auroc": 0.94547,
+        "per_class": {
+          "N": {
+            "n": 41972,
+            "correct": 32737,
+            "rate": 0.77997
+          },
+          "S": {
+            "n": 1773,
+            "correct": 1572,
+            "rate": 0.88663
+          },
+          "V": {
+            "n": 3119,
+            "correct": 2999,
+            "rate": 0.96153
+          },
+          "F": {
+            "n": 382,
+            "correct": 358,
+            "rate": 0.93717
+          },
+          "Q": {
+            "n": 7,
+            "correct": 6,
+            "rate": 0.85714
+          },
+          "S_no232": {
+            "n": 394,
+            "correct": 216,
+            "rate": 0.54822
+          }
+        },
+        "detector_fp_non_n": 57,
+        "detector_fn_non_n": 84,
+        "false_alarms_per_hour": 885.0275,
+        "precision_e2e": 0.34688
+      },
+      "matched_label_agreement": 0.991556
+    },
+    "legacy_test": {
+      "fp32": {
+        "n_matched": 49369,
+        "total_gt_non_n": 5440,
+        "tp": 4997,
+        "fn": 345,
+        "tn": 34212,
+        "fp": 9815,
+        "recall_matched": 0.93542,
+        "recall_e2e": 0.91857,
+        "specificity_n": 0.77707,
+        "precision_non_n": 0.33736,
+        "pr_auc": 0.77724,
+        "auroc": 0.9455,
+        "per_class": {
+          "N": {
+            "n": 44027,
+            "correct": 34212,
+            "rate": 0.77707
+          },
+          "S": {
+            "n": 1822,
+            "correct": 1621,
+            "rate": 0.88968
+          },
+          "V": {
+            "n": 3130,
+            "correct": 3012,
+            "rate": 0.9623
+          },
+          "F": {
+            "n": 383,
+            "correct": 358,
+            "rate": 0.93473
+          },
+          "Q": {
+            "n": 7,
+            "correct": 6,
+            "rate": 0.85714
+          },
+          "S_no232": {
+            "n": 443,
+            "correct": 263,
+            "rate": 0.59368
+          }
+        },
+        "detector_fp_non_n": 57,
+        "detector_fn_non_n": 98,
+        "false_alarms_per_hour": 897.53072,
+        "precision_e2e": 0.33607
+      },
+      "w8a16": {
+        "n_matched": 49369,
+        "total_gt_non_n": 5440,
+        "tp": 4991,
+        "fn": 351,
+        "tn": 34410,
+        "fp": 9617,
+        "recall_matched": 0.93429,
+        "recall_e2e": 0.91746,
+        "specificity_n": 0.78157,
+        "precision_non_n": 0.34166,
+        "pr_auc": 0.77747,
+        "auroc": 0.94569,
+        "per_class": {
+          "N": {
+            "n": 44027,
+            "correct": 34410,
+            "rate": 0.78157
+          },
+          "S": {
+            "n": 1822,
+            "correct": 1617,
+            "rate": 0.88749
+          },
+          "V": {
+            "n": 3130,
+            "correct": 3010,
+            "rate": 0.96166
+          },
+          "F": {
+            "n": 383,
+            "correct": 358,
+            "rate": 0.93473
+          },
+          "Q": {
+            "n": 7,
+            "correct": 6,
+            "rate": 0.85714
+          },
+          "S_no232": {
+            "n": 443,
+            "correct": 261,
+            "rate": 0.58916
+          }
+        },
+        "detector_fp_non_n": 57,
+        "detector_fn_non_n": 98,
+        "false_alarms_per_hour": 879.5292,
+        "precision_e2e": 0.34033
+      },
+      "matched_label_agreement": 0.991655
+    }
+  },
+  "by_record": {
+    "203": {
+      "fp32": {
+        "n_matched": 2902,
+        "total_gt_non_n": 451,
+        "tp": 415,
+        "fn": 7,
+        "tn": 389,
+        "fp": 2091,
+        "recall_matched": 0.98341,
+        "recall_e2e": 0.92018,
+        "specificity_n": 0.15685,
+        "precision_non_n": 0.1656,
+        "pr_auc": 0.76247,
+        "auroc": 0.90635,
+        "per_class": {
+          "N": {
+            "n": 2480,
+            "correct": 389,
+            "rate": 0.15685
+          },
+          "S": {
+            "n": 2,
+            "correct": 2,
+            "rate": 1.0
+          },
+          "V": {
+            "n": 418,
+            "correct": 411,
+            "rate": 0.98325
+          },
+          "F": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          },
+          "Q": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          },
+          "S_no232": {
+            "n": 2,
+            "correct": 2,
+            "rate": 1.0
+          }
+        },
+        "detector_fp_non_n": 13,
+        "detector_fn_non_n": 29,
+        "false_alarms_per_hour": 4208.35719,
+        "precision_e2e": 0.16475
+      },
+      "w8a16": {
+        "n_matched": 2902,
+        "total_gt_non_n": 451,
+        "tp": 415,
+        "fn": 7,
+        "tn": 409,
+        "fp": 2071,
+        "recall_matched": 0.98341,
+        "recall_e2e": 0.92018,
+        "specificity_n": 0.16492,
+        "precision_non_n": 0.16693,
+        "pr_auc": 0.77056,
+        "auroc": 0.90903,
+        "per_class": {
+          "N": {
+            "n": 2480,
+            "correct": 409,
+            "rate": 0.16492
+          },
+          "S": {
+            "n": 2,
+            "correct": 2,
+            "rate": 1.0
+          },
+          "V": {
+            "n": 418,
+            "correct": 411,
+            "rate": 0.98325
+          },
+          "F": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          },
+          "Q": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          },
+          "S_no232": {
+            "n": 2,
+            "correct": 2,
+            "rate": 1.0
+          }
+        },
+        "detector_fp_non_n": 13,
+        "detector_fn_non_n": 29,
+        "false_alarms_per_hour": 4168.3538,
+        "precision_e2e": 0.16607
+      },
+      "matched_label_agreement": 0.993108
+    },
+    "220": {
+      "fp32": {
+        "n_matched": 2041,
+        "total_gt_non_n": 94,
+        "tp": 52,
+        "fn": 42,
+        "tn": 1943,
+        "fp": 4,
+        "recall_matched": 0.55319,
+        "recall_e2e": 0.55319,
+        "specificity_n": 0.99795,
+        "precision_non_n": 0.92857,
+        "pr_auc": 0.61398,
+        "auroc": 0.75422,
+        "per_class": {
+          "N": {
+            "n": 1947,
+            "correct": 1943,
+            "rate": 0.99795
+          },
+          "S": {
+            "n": 94,
+            "correct": 52,
+            "rate": 0.55319
+          },
+          "S_no232": {
+            "n": 94,
+            "correct": 52,
+            "rate": 0.55319
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 8.00068,
+        "precision_e2e": 0.92857
+      },
+      "w8a16": {
+        "n_matched": 2041,
+        "total_gt_non_n": 94,
+        "tp": 53,
+        "fn": 41,
+        "tn": 1943,
+        "fp": 4,
+        "recall_matched": 0.56383,
+        "recall_e2e": 0.56383,
+        "specificity_n": 0.99795,
+        "precision_non_n": 0.92982,
+        "pr_auc": 0.6201,
+        "auroc": 0.75972,
+        "per_class": {
+          "N": {
+            "n": 1947,
+            "correct": 1943,
+            "rate": 0.99795
+          },
+          "S": {
+            "n": 94,
+            "correct": 53,
+            "rate": 0.56383
+          },
+          "S_no232": {
+            "n": 94,
+            "correct": 53,
+            "rate": 0.56383
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 8.00068,
+        "precision_e2e": 0.92982
+      },
+      "matched_label_agreement": 0.99951
+    },
+    "223": {
+      "fp32": {
+        "n_matched": 2594,
+        "total_gt_non_n": 560,
+        "tp": 480,
+        "fn": 77,
+        "tn": 2003,
+        "fp": 34,
+        "recall_matched": 0.86176,
+        "recall_e2e": 0.85714,
+        "specificity_n": 0.98331,
+        "precision_non_n": 0.93385,
+        "pr_auc": 0.95687,
+        "auroc": 0.98216,
+        "per_class": {
+          "N": {
+            "n": 2037,
+            "correct": 2003,
+            "rate": 0.98331
+          },
+          "S": {
+            "n": 73,
+            "correct": 32,
+            "rate": 0.43836
+          },
+          "V": {
+            "n": 470,
+            "correct": 441,
+            "rate": 0.9383
+          },
+          "F": {
+            "n": 14,
+            "correct": 7,
+            "rate": 0.5
+          },
+          "S_no232": {
+            "n": 73,
+            "correct": 32,
+            "rate": 0.43836
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 3,
+        "false_alarms_per_hour": 68.00577,
+        "precision_e2e": 0.93385
+      },
+      "w8a16": {
+        "n_matched": 2594,
+        "total_gt_non_n": 560,
+        "tp": 478,
+        "fn": 79,
+        "tn": 1999,
+        "fp": 38,
+        "recall_matched": 0.85817,
+        "recall_e2e": 0.85357,
+        "specificity_n": 0.98135,
+        "precision_non_n": 0.92636,
+        "pr_auc": 0.95437,
+        "auroc": 0.98087,
+        "per_class": {
+          "N": {
+            "n": 2037,
+            "correct": 1999,
+            "rate": 0.98135
+          },
+          "S": {
+            "n": 73,
+            "correct": 32,
+            "rate": 0.43836
+          },
+          "V": {
+            "n": 470,
+            "correct": 439,
+            "rate": 0.93404
+          },
+          "F": {
+            "n": 14,
+            "correct": 7,
+            "rate": 0.5
+          },
+          "S_no232": {
+            "n": 73,
+            "correct": 32,
+            "rate": 0.43836
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 3,
+        "false_alarms_per_hour": 76.00645,
+        "precision_e2e": 0.92636
+      },
+      "matched_label_agreement": 0.997687
+    },
+    "230": {
+      "fp32": {
+        "n_matched": 2248,
+        "total_gt_non_n": 1,
+        "tp": 1,
+        "fn": 0,
+        "tn": 2069,
+        "fp": 178,
+        "recall_matched": 1.0,
+        "recall_e2e": 1.0,
+        "specificity_n": 0.92078,
+        "precision_non_n": 0.00559,
+        "pr_auc": 0.33333,
+        "auroc": 0.99911,
+        "per_class": {
+          "N": {
+            "n": 2247,
+            "correct": 2069,
+            "rate": 0.92078
+          },
+          "V": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 356.03022,
+        "precision_e2e": 0.00559
+      },
+      "w8a16": {
+        "n_matched": 2248,
+        "total_gt_non_n": 1,
+        "tp": 1,
+        "fn": 0,
+        "tn": 2052,
+        "fp": 195,
+        "recall_matched": 1.0,
+        "recall_e2e": 1.0,
+        "specificity_n": 0.91322,
+        "precision_non_n": 0.0051,
+        "pr_auc": 0.33333,
+        "auroc": 0.99911,
+        "per_class": {
+          "N": {
+            "n": 2247,
+            "correct": 2052,
+            "rate": 0.91322
+          },
+          "V": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 390.0331,
+        "precision_e2e": 0.0051
+      },
+      "matched_label_agreement": 0.991548
+    },
+    "100": {
+      "fp32": {
+        "n_matched": 2265,
+        "total_gt_non_n": 34,
+        "tp": 7,
+        "fn": 27,
+        "tn": 2230,
+        "fp": 1,
+        "recall_matched": 0.20588,
+        "recall_e2e": 0.20588,
+        "specificity_n": 0.99955,
+        "precision_non_n": 0.875,
+        "pr_auc": 0.89829,
+        "auroc": 0.99868,
+        "per_class": {
+          "N": {
+            "n": 2231,
+            "correct": 2230,
+            "rate": 0.99955
+          },
+          "S": {
+            "n": 33,
+            "correct": 6,
+            "rate": 0.18182
+          },
+          "V": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          },
+          "S_no232": {
+            "n": 33,
+            "correct": 6,
+            "rate": 0.18182
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 2.00017,
+        "precision_e2e": 0.875
+      },
+      "w8a16": {
+        "n_matched": 2265,
+        "total_gt_non_n": 34,
+        "tp": 8,
+        "fn": 26,
+        "tn": 2230,
+        "fp": 1,
+        "recall_matched": 0.23529,
+        "recall_e2e": 0.23529,
+        "specificity_n": 0.99955,
+        "precision_non_n": 0.88889,
+        "pr_auc": 0.9068,
+        "auroc": 0.99888,
+        "per_class": {
+          "N": {
+            "n": 2231,
+            "correct": 2230,
+            "rate": 0.99955
+          },
+          "S": {
+            "n": 33,
+            "correct": 7,
+            "rate": 0.21212
+          },
+          "V": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          },
+          "S_no232": {
+            "n": 33,
+            "correct": 7,
+            "rate": 0.21212
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 2.00017,
+        "precision_e2e": 0.88889
+      },
+      "matched_label_agreement": 0.999558
+    },
+    "103": {
+      "fp32": {
+        "n_matched": 2077,
+        "total_gt_non_n": 2,
+        "tp": 0,
+        "fn": 2,
+        "tn": 2072,
+        "fp": 3,
+        "recall_matched": 0.0,
+        "recall_e2e": 0.0,
+        "specificity_n": 0.99855,
+        "precision_non_n": 0.0,
+        "pr_auc": 0.06731,
+        "auroc": 0.98843,
+        "per_class": {
+          "N": {
+            "n": 2075,
+            "correct": 2072,
+            "rate": 0.99855
+          },
+          "S": {
+            "n": 2,
+            "correct": 0,
+            "rate": 0.0
+          },
+          "S_no232": {
+            "n": 2,
+            "correct": 0,
+            "rate": 0.0
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 6.00051,
+        "precision_e2e": 0.0
+      },
+      "w8a16": {
+        "n_matched": 2077,
+        "total_gt_non_n": 2,
+        "tp": 0,
+        "fn": 2,
+        "tn": 2071,
+        "fp": 4,
+        "recall_matched": 0.0,
+        "recall_e2e": 0.0,
+        "specificity_n": 0.99807,
+        "precision_non_n": 0.0,
+        "pr_auc": 0.07576,
+        "auroc": 0.99012,
+        "per_class": {
+          "N": {
+            "n": 2075,
+            "correct": 2071,
+            "rate": 0.99807
+          },
+          "S": {
+            "n": 2,
+            "correct": 0,
+            "rate": 0.0
+          },
+          "S_no232": {
+            "n": 2,
+            "correct": 0,
+            "rate": 0.0
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 8.00068,
+        "precision_e2e": 0.0
+      },
+      "matched_label_agreement": 0.999519
+    },
+    "105": {
+      "fp32": {
+        "n_matched": 2558,
+        "total_gt_non_n": 46,
+        "tp": 46,
+        "fn": 0,
+        "tn": 1830,
+        "fp": 682,
+        "recall_matched": 1.0,
+        "recall_e2e": 1.0,
+        "specificity_n": 0.7285,
+        "precision_non_n": 0.06319,
+        "pr_auc": 0.13447,
+        "auroc": 0.93985,
+        "per_class": {
+          "N": {
+            "n": 2512,
+            "correct": 1830,
+            "rate": 0.7285
+          },
+          "V": {
+            "n": 41,
+            "correct": 41,
+            "rate": 1.0
+          },
+          "Q": {
+            "n": 5,
+            "correct": 5,
+            "rate": 1.0
+          }
+        },
+        "detector_fp_non_n": 45,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 1454.12342,
+        "precision_e2e": 0.05951
+      },
+      "w8a16": {
+        "n_matched": 2558,
+        "total_gt_non_n": 46,
+        "tp": 46,
+        "fn": 0,
+        "tn": 1855,
+        "fp": 657,
+        "recall_matched": 1.0,
+        "recall_e2e": 1.0,
+        "specificity_n": 0.73846,
+        "precision_non_n": 0.06543,
+        "pr_auc": 0.13259,
+        "auroc": 0.93772,
+        "per_class": {
+          "N": {
+            "n": 2512,
+            "correct": 1855,
+            "rate": 0.73846
+          },
+          "V": {
+            "n": 41,
+            "correct": 41,
+            "rate": 1.0
+          },
+          "Q": {
+            "n": 5,
+            "correct": 5,
+            "rate": 1.0
+          }
+        },
+        "detector_fp_non_n": 45,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 1404.11918,
+        "precision_e2e": 0.0615
+      },
+      "matched_label_agreement": 0.987881
+    },
+    "111": {
+      "fp32": {
+        "n_matched": 2117,
+        "total_gt_non_n": 1,
+        "tp": 1,
+        "fn": 0,
+        "tn": 20,
+        "fp": 2096,
+        "recall_matched": 1.0,
+        "recall_e2e": 1.0,
+        "specificity_n": 0.00945,
+        "precision_non_n": 0.00048,
+        "pr_auc": 0.11111,
+        "auroc": 0.99622,
+        "per_class": {
+          "N": {
+            "n": 2116,
+            "correct": 20,
+            "rate": 0.00945
+          },
+          "V": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 4192.35583,
+        "precision_e2e": 0.00048
+      },
+      "w8a16": {
+        "n_matched": 2117,
+        "total_gt_non_n": 1,
+        "tp": 1,
+        "fn": 0,
+        "tn": 25,
+        "fp": 2091,
+        "recall_matched": 1.0,
+        "recall_e2e": 1.0,
+        "specificity_n": 0.01181,
+        "precision_non_n": 0.00048,
+        "pr_auc": 0.16667,
+        "auroc": 0.99764,
+        "per_class": {
+          "N": {
+            "n": 2116,
+            "correct": 25,
+            "rate": 0.01181
+          },
+          "V": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 4182.35498,
+        "precision_e2e": 0.00048
+      },
+      "matched_label_agreement": 0.997638
+    },
+    "113": {
+      "fp32": {
+        "n_matched": 1788,
+        "total_gt_non_n": 6,
+        "tp": 6,
+        "fn": 0,
+        "tn": 1540,
+        "fp": 242,
+        "recall_matched": 1.0,
+        "recall_e2e": 1.0,
+        "specificity_n": 0.8642,
+        "precision_non_n": 0.02419,
+        "pr_auc": 1.0,
+        "auroc": 1.0,
+        "per_class": {
+          "N": {
+            "n": 1782,
+            "correct": 1540,
+            "rate": 0.8642
+          },
+          "S": {
+            "n": 6,
+            "correct": 6,
+            "rate": 1.0
+          },
+          "S_no232": {
+            "n": 6,
+            "correct": 6,
+            "rate": 1.0
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 484.04108,
+        "precision_e2e": 0.02419
+      },
+      "w8a16": {
+        "n_matched": 1788,
+        "total_gt_non_n": 6,
+        "tp": 6,
+        "fn": 0,
+        "tn": 1564,
+        "fp": 218,
+        "recall_matched": 1.0,
+        "recall_e2e": 1.0,
+        "specificity_n": 0.87767,
+        "precision_non_n": 0.02679,
+        "pr_auc": 1.0,
+        "auroc": 1.0,
+        "per_class": {
+          "N": {
+            "n": 1782,
+            "correct": 1564,
+            "rate": 0.87767
+          },
+          "S": {
+            "n": 6,
+            "correct": 6,
+            "rate": 1.0
+          },
+          "S_no232": {
+            "n": 6,
+            "correct": 6,
+            "rate": 1.0
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 436.03701,
+        "precision_e2e": 0.02679
+      },
+      "matched_label_agreement": 0.977629
+    },
+    "117": {
+      "fp32": {
+        "n_matched": 1530,
+        "total_gt_non_n": 1,
+        "tp": 1,
+        "fn": 0,
+        "tn": 1525,
+        "fp": 4,
+        "recall_matched": 1.0,
+        "recall_e2e": 1.0,
+        "specificity_n": 0.99738,
+        "precision_non_n": 0.2,
+        "pr_auc": 0.5,
+        "auroc": 0.99935,
+        "per_class": {
+          "N": {
+            "n": 1529,
+            "correct": 1525,
+            "rate": 0.99738
+          },
+          "S": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          },
+          "S_no232": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 8.00068,
+        "precision_e2e": 0.2
+      },
+      "w8a16": {
+        "n_matched": 1530,
+        "total_gt_non_n": 1,
+        "tp": 1,
+        "fn": 0,
+        "tn": 1525,
+        "fp": 4,
+        "recall_matched": 1.0,
+        "recall_e2e": 1.0,
+        "specificity_n": 0.99738,
+        "precision_non_n": 0.2,
+        "pr_auc": 0.5,
+        "auroc": 0.99935,
+        "per_class": {
+          "N": {
+            "n": 1529,
+            "correct": 1525,
+            "rate": 0.99738
+          },
+          "S": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          },
+          "S_no232": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 8.00068,
+        "precision_e2e": 0.2
+      },
+      "matched_label_agreement": 1.0
+    },
+    "121": {
+      "fp32": {
+        "n_matched": 1855,
+        "total_gt_non_n": 2,
+        "tp": 2,
+        "fn": 0,
+        "tn": 1844,
+        "fp": 9,
+        "recall_matched": 1.0,
+        "recall_e2e": 1.0,
+        "specificity_n": 0.99514,
+        "precision_non_n": 0.18182,
+        "pr_auc": 0.59091,
+        "auroc": 0.99757,
+        "per_class": {
+          "N": {
+            "n": 1853,
+            "correct": 1844,
+            "rate": 0.99514
+          },
+          "S": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          },
+          "V": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          },
+          "S_no232": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 18.00153,
+        "precision_e2e": 0.18182
+      },
+      "w8a16": {
+        "n_matched": 1855,
+        "total_gt_non_n": 2,
+        "tp": 2,
+        "fn": 0,
+        "tn": 1845,
+        "fp": 8,
+        "recall_matched": 1.0,
+        "recall_e2e": 1.0,
+        "specificity_n": 0.99568,
+        "precision_non_n": 0.2,
+        "pr_auc": 0.6,
+        "auroc": 0.99784,
+        "per_class": {
+          "N": {
+            "n": 1853,
+            "correct": 1845,
+            "rate": 0.99568
+          },
+          "S": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          },
+          "V": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          },
+          "S_no232": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 16.00136,
+        "precision_e2e": 0.2
+      },
+      "matched_label_agreement": 0.999461
+    },
+    "123": {
+      "fp32": {
+        "n_matched": 1510,
+        "total_gt_non_n": 3,
+        "tp": 0,
+        "fn": 0,
+        "tn": 1510,
+        "fp": 0,
+        "recall_matched": null,
+        "recall_e2e": 0.0,
+        "specificity_n": 1.0,
+        "precision_non_n": null,
+        "per_class": {
+          "N": {
+            "n": 1510,
+            "correct": 1510,
+            "rate": 1.0
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 3,
+        "false_alarms_per_hour": 0.0,
+        "precision_e2e": null
+      },
+      "w8a16": {
+        "n_matched": 1510,
+        "total_gt_non_n": 3,
+        "tp": 0,
+        "fn": 0,
+        "tn": 1510,
+        "fp": 0,
+        "recall_matched": null,
+        "recall_e2e": 0.0,
+        "specificity_n": 1.0,
+        "precision_non_n": null,
+        "per_class": {
+          "N": {
+            "n": 1510,
+            "correct": 1510,
+            "rate": 1.0
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 3,
+        "false_alarms_per_hour": 0.0,
+        "precision_e2e": null
+      },
+      "matched_label_agreement": 1.0
+    },
+    "200": {
+      "fp32": {
+        "n_matched": 2590,
+        "total_gt_non_n": 855,
+        "tp": 819,
+        "fn": 33,
+        "tn": 1667,
+        "fp": 71,
+        "recall_matched": 0.96127,
+        "recall_e2e": 0.95789,
+        "specificity_n": 0.95915,
+        "precision_non_n": 0.92022,
+        "pr_auc": 0.98939,
+        "auroc": 0.99249,
+        "per_class": {
+          "N": {
+            "n": 1738,
+            "correct": 1667,
+            "rate": 0.95915
+          },
+          "S": {
+            "n": 30,
+            "correct": 8,
+            "rate": 0.26667
+          },
+          "V": {
+            "n": 821,
+            "correct": 810,
+            "rate": 0.9866
+          },
+          "F": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          },
+          "S_no232": {
+            "n": 30,
+            "correct": 8,
+            "rate": 0.26667
+          }
+        },
+        "detector_fp_non_n": 3,
+        "detector_fn_non_n": 3,
+        "false_alarms_per_hour": 148.01256,
+        "precision_e2e": 0.91713
+      },
+      "w8a16": {
+        "n_matched": 2590,
+        "total_gt_non_n": 855,
+        "tp": 820,
+        "fn": 32,
+        "tn": 1664,
+        "fp": 74,
+        "recall_matched": 0.96244,
+        "recall_e2e": 0.95906,
+        "specificity_n": 0.95742,
+        "precision_non_n": 0.91723,
+        "pr_auc": 0.98939,
+        "auroc": 0.99249,
+        "per_class": {
+          "N": {
+            "n": 1738,
+            "correct": 1664,
+            "rate": 0.95742
+          },
+          "S": {
+            "n": 30,
+            "correct": 9,
+            "rate": 0.3
+          },
+          "V": {
+            "n": 821,
+            "correct": 810,
+            "rate": 0.9866
+          },
+          "F": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          },
+          "S_no232": {
+            "n": 30,
+            "correct": 9,
+            "rate": 0.3
+          }
+        },
+        "detector_fp_non_n": 3,
+        "detector_fn_non_n": 3,
+        "false_alarms_per_hour": 154.01307,
+        "precision_e2e": 0.91416
+      },
+      "matched_label_agreement": 0.996911
+    },
+    "202": {
+      "fp32": {
+        "n_matched": 2116,
+        "total_gt_non_n": 75,
+        "tp": 56,
+        "fn": 5,
+        "tn": 1682,
+        "fp": 373,
+        "recall_matched": 0.91803,
+        "recall_e2e": 0.74667,
+        "specificity_n": 0.81849,
+        "precision_non_n": 0.13054,
+        "pr_auc": 0.55155,
+        "auroc": 0.94042,
+        "per_class": {
+          "N": {
+            "n": 2055,
+            "correct": 1682,
+            "rate": 0.81849
+          },
+          "S": {
+            "n": 49,
+            "correct": 45,
+            "rate": 0.91837
+          },
+          "V": {
+            "n": 11,
+            "correct": 11,
+            "rate": 1.0
+          },
+          "F": {
+            "n": 1,
+            "correct": 0,
+            "rate": 0.0
+          },
+          "S_no232": {
+            "n": 49,
+            "correct": 45,
+            "rate": 0.91837
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 14,
+        "false_alarms_per_hour": 746.06332,
+        "precision_e2e": 0.13054
+      },
+      "w8a16": {
+        "n_matched": 2116,
+        "total_gt_non_n": 75,
+        "tp": 56,
+        "fn": 5,
+        "tn": 1673,
+        "fp": 382,
+        "recall_matched": 0.91803,
+        "recall_e2e": 0.74667,
+        "specificity_n": 0.81411,
+        "precision_non_n": 0.12785,
+        "pr_auc": 0.54388,
+        "auroc": 0.93861,
+        "per_class": {
+          "N": {
+            "n": 2055,
+            "correct": 1673,
+            "rate": 0.81411
+          },
+          "S": {
+            "n": 49,
+            "correct": 45,
+            "rate": 0.91837
+          },
+          "V": {
+            "n": 11,
+            "correct": 11,
+            "rate": 1.0
+          },
+          "F": {
+            "n": 1,
+            "correct": 0,
+            "rate": 0.0
+          },
+          "S_no232": {
+            "n": 49,
+            "correct": 45,
+            "rate": 0.91837
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 14,
+        "false_alarms_per_hour": 764.06485,
+        "precision_e2e": 0.12785
+      },
+      "matched_label_agreement": 0.993856
+    },
+    "210": {
+      "fp32": {
+        "n_matched": 2590,
+        "total_gt_non_n": 225,
+        "tp": 167,
+        "fn": 8,
+        "tn": 1219,
+        "fp": 1196,
+        "recall_matched": 0.95429,
+        "recall_e2e": 0.74222,
+        "specificity_n": 0.50476,
+        "precision_non_n": 0.12252,
+        "pr_auc": 0.83052,
+        "auroc": 0.93768,
+        "per_class": {
+          "N": {
+            "n": 2415,
+            "correct": 1219,
+            "rate": 0.50476
+          },
+          "S": {
+            "n": 16,
+            "correct": 13,
+            "rate": 0.8125
+          },
+          "V": {
+            "n": 152,
+            "correct": 148,
+            "rate": 0.97368
+          },
+          "F": {
+            "n": 7,
+            "correct": 6,
+            "rate": 0.85714
+          },
+          "S_no232": {
+            "n": 16,
+            "correct": 13,
+            "rate": 0.8125
+          }
+        },
+        "detector_fp_non_n": 3,
+        "detector_fn_non_n": 50,
+        "false_alarms_per_hour": 2398.20355,
+        "precision_e2e": 0.12225
+      },
+      "w8a16": {
+        "n_matched": 2590,
+        "total_gt_non_n": 225,
+        "tp": 167,
+        "fn": 8,
+        "tn": 1287,
+        "fp": 1128,
+        "recall_matched": 0.95429,
+        "recall_e2e": 0.74222,
+        "specificity_n": 0.53292,
+        "precision_non_n": 0.12896,
+        "pr_auc": 0.83654,
+        "auroc": 0.93971,
+        "per_class": {
+          "N": {
+            "n": 2415,
+            "correct": 1287,
+            "rate": 0.53292
+          },
+          "S": {
+            "n": 16,
+            "correct": 13,
+            "rate": 0.8125
+          },
+          "V": {
+            "n": 152,
+            "correct": 148,
+            "rate": 0.97368
+          },
+          "F": {
+            "n": 7,
+            "correct": 6,
+            "rate": 0.85714
+          },
+          "S_no232": {
+            "n": 16,
+            "correct": 13,
+            "rate": 0.8125
+          }
+        },
+        "detector_fp_non_n": 3,
+        "detector_fn_non_n": 50,
+        "false_alarms_per_hour": 2262.19201,
+        "precision_e2e": 0.12866
+      },
+      "matched_label_agreement": 0.972201
+    },
+    "212": {
+      "fp32": {
+        "n_matched": 2740,
+        "total_gt_non_n": 0,
+        "tp": 0,
+        "fn": 0,
+        "tn": 1826,
+        "fp": 914,
+        "recall_matched": null,
+        "recall_e2e": null,
+        "specificity_n": 0.66642,
+        "precision_non_n": 0.0,
+        "per_class": {
+          "N": {
+            "n": 2740,
+            "correct": 1826,
+            "rate": 0.66642
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 1828.15517,
+        "precision_e2e": 0.0
+      },
+      "w8a16": {
+        "n_matched": 2740,
+        "total_gt_non_n": 0,
+        "tp": 0,
+        "fn": 0,
+        "tn": 1868,
+        "fp": 872,
+        "recall_matched": null,
+        "recall_e2e": null,
+        "specificity_n": 0.68175,
+        "precision_non_n": 0.0,
+        "per_class": {
+          "N": {
+            "n": 2740,
+            "correct": 1868,
+            "rate": 0.68175
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 1744.14804,
+        "precision_e2e": 0.0
+      },
+      "matched_label_agreement": 0.982482
+    },
+    "213": {
+      "fp32": {
+        "n_matched": 3238,
+        "total_gt_non_n": 610,
+        "tp": 577,
+        "fn": 31,
+        "tn": 1029,
+        "fp": 1601,
+        "recall_matched": 0.94901,
+        "recall_e2e": 0.9459,
+        "specificity_n": 0.39125,
+        "precision_non_n": 0.26492,
+        "pr_auc": 0.81308,
+        "auroc": 0.90687,
+        "per_class": {
+          "N": {
+            "n": 2630,
+            "correct": 1029,
+            "rate": 0.39125
+          },
+          "S": {
+            "n": 28,
+            "correct": 20,
+            "rate": 0.71429
+          },
+          "V": {
+            "n": 219,
+            "correct": 218,
+            "rate": 0.99543
+          },
+          "F": {
+            "n": 361,
+            "correct": 339,
+            "rate": 0.93906
+          },
+          "S_no232": {
+            "n": 28,
+            "correct": 20,
+            "rate": 0.71429
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 2,
+        "false_alarms_per_hour": 3202.2718,
+        "precision_e2e": 0.26492
+      },
+      "w8a16": {
+        "n_matched": 3238,
+        "total_gt_non_n": 610,
+        "tp": 577,
+        "fn": 31,
+        "tn": 1057,
+        "fp": 1573,
+        "recall_matched": 0.94901,
+        "recall_e2e": 0.9459,
+        "specificity_n": 0.4019,
+        "precision_non_n": 0.26837,
+        "pr_auc": 0.81047,
+        "auroc": 0.90455,
+        "per_class": {
+          "N": {
+            "n": 2630,
+            "correct": 1057,
+            "rate": 0.4019
+          },
+          "S": {
+            "n": 28,
+            "correct": 20,
+            "rate": 0.71429
+          },
+          "V": {
+            "n": 219,
+            "correct": 218,
+            "rate": 0.99543
+          },
+          "F": {
+            "n": 361,
+            "correct": 339,
+            "rate": 0.93906
+          },
+          "S_no232": {
+            "n": 28,
+            "correct": 20,
+            "rate": 0.71429
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 2,
+        "false_alarms_per_hour": 3146.26704,
+        "precision_e2e": 0.26837
+      },
+      "matched_label_agreement": 0.985794
+    },
+    "214": {
+      "fp32": {
+        "n_matched": 2251,
+        "total_gt_non_n": 259,
+        "tp": 211,
+        "fn": 47,
+        "tn": 1849,
+        "fp": 144,
+        "recall_matched": 0.81783,
+        "recall_e2e": 0.81467,
+        "specificity_n": 0.92775,
+        "precision_non_n": 0.59437,
+        "pr_auc": 0.84235,
+        "auroc": 0.94053,
+        "per_class": {
+          "N": {
+            "n": 1993,
+            "correct": 1849,
+            "rate": 0.92775
+          },
+          "V": {
+            "n": 255,
+            "correct": 209,
+            "rate": 0.81961
+          },
+          "F": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          },
+          "Q": {
+            "n": 2,
+            "correct": 1,
+            "rate": 0.5
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 1,
+        "false_alarms_per_hour": 288.02445,
+        "precision_e2e": 0.59437
+      },
+      "w8a16": {
+        "n_matched": 2251,
+        "total_gt_non_n": 259,
+        "tp": 210,
+        "fn": 48,
+        "tn": 1863,
+        "fp": 130,
+        "recall_matched": 0.81395,
+        "recall_e2e": 0.81081,
+        "specificity_n": 0.93477,
+        "precision_non_n": 0.61765,
+        "pr_auc": 0.84375,
+        "auroc": 0.94281,
+        "per_class": {
+          "N": {
+            "n": 1993,
+            "correct": 1863,
+            "rate": 0.93477
+          },
+          "V": {
+            "n": 255,
+            "correct": 208,
+            "rate": 0.81569
+          },
+          "F": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          },
+          "Q": {
+            "n": 2,
+            "correct": 1,
+            "rate": 0.5
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 1,
+        "false_alarms_per_hour": 260.02207,
+        "precision_e2e": 0.61765
+      },
+      "matched_label_agreement": 0.992448
+    },
+    "219": {
+      "fp32": {
+        "n_matched": 2147,
+        "total_gt_non_n": 72,
+        "tp": 64,
+        "fn": 8,
+        "tn": 1936,
+        "fp": 139,
+        "recall_matched": 0.88889,
+        "recall_e2e": 0.88889,
+        "specificity_n": 0.93301,
+        "precision_non_n": 0.31527,
+        "pr_auc": 0.89108,
+        "auroc": 0.95096,
+        "per_class": {
+          "N": {
+            "n": 2075,
+            "correct": 1936,
+            "rate": 0.93301
+          },
+          "S": {
+            "n": 7,
+            "correct": 0,
+            "rate": 0.0
+          },
+          "V": {
+            "n": 64,
+            "correct": 63,
+            "rate": 0.98438
+          },
+          "F": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          },
+          "S_no232": {
+            "n": 7,
+            "correct": 0,
+            "rate": 0.0
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 278.0236,
+        "precision_e2e": 0.31527
+      },
+      "w8a16": {
+        "n_matched": 2147,
+        "total_gt_non_n": 72,
+        "tp": 64,
+        "fn": 8,
+        "tn": 1923,
+        "fp": 152,
+        "recall_matched": 0.88889,
+        "recall_e2e": 0.88889,
+        "specificity_n": 0.92675,
+        "precision_non_n": 0.2963,
+        "pr_auc": 0.8899,
+        "auroc": 0.95234,
+        "per_class": {
+          "N": {
+            "n": 2075,
+            "correct": 1923,
+            "rate": 0.92675
+          },
+          "S": {
+            "n": 7,
+            "correct": 0,
+            "rate": 0.0
+          },
+          "V": {
+            "n": 64,
+            "correct": 63,
+            "rate": 0.98438
+          },
+          "F": {
+            "n": 1,
+            "correct": 1,
+            "rate": 1.0
+          },
+          "S_no232": {
+            "n": 7,
+            "correct": 0,
+            "rate": 0.0
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 304.0258,
+        "precision_e2e": 0.2963
+      },
+      "matched_label_agreement": 0.992082
+    },
+    "221": {
+      "fp32": {
+        "n_matched": 2399,
+        "total_gt_non_n": 395,
+        "tp": 375,
+        "fn": 0,
+        "tn": 1881,
+        "fp": 143,
+        "recall_matched": 1.0,
+        "recall_e2e": 0.94937,
+        "specificity_n": 0.92935,
+        "precision_non_n": 0.72394,
+        "pr_auc": 0.99999,
+        "auroc": 1.0,
+        "per_class": {
+          "N": {
+            "n": 2024,
+            "correct": 1881,
+            "rate": 0.92935
+          },
+          "V": {
+            "n": 375,
+            "correct": 375,
+            "rate": 1.0
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 20,
+        "false_alarms_per_hour": 286.02428,
+        "precision_e2e": 0.72394
+      },
+      "w8a16": {
+        "n_matched": 2399,
+        "total_gt_non_n": 395,
+        "tp": 375,
+        "fn": 0,
+        "tn": 1850,
+        "fp": 174,
+        "recall_matched": 1.0,
+        "recall_e2e": 0.94937,
+        "specificity_n": 0.91403,
+        "precision_non_n": 0.68306,
+        "pr_auc": 0.99992,
+        "auroc": 0.99998,
+        "per_class": {
+          "N": {
+            "n": 2024,
+            "correct": 1850,
+            "rate": 0.91403
+          },
+          "V": {
+            "n": 375,
+            "correct": 375,
+            "rate": 1.0
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 20,
+        "false_alarms_per_hour": 348.02954,
+        "precision_e2e": 0.68306
+      },
+      "matched_label_agreement": 0.987078
+    },
+    "222": {
+      "fp32": {
+        "n_matched": 2466,
+        "total_gt_non_n": 209,
+        "tp": 147,
+        "fn": 62,
+        "tn": 1704,
+        "fp": 553,
+        "recall_matched": 0.70335,
+        "recall_e2e": 0.70335,
+        "specificity_n": 0.75498,
+        "precision_non_n": 0.21,
+        "pr_auc": 0.17213,
+        "auroc": 0.77237,
+        "per_class": {
+          "N": {
+            "n": 2257,
+            "correct": 1704,
+            "rate": 0.75498
+          },
+          "S": {
+            "n": 209,
+            "correct": 147,
+            "rate": 0.70335
+          },
+          "S_no232": {
+            "n": 209,
+            "correct": 147,
+            "rate": 0.70335
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 1106.09388,
+        "precision_e2e": 0.21
+      },
+      "w8a16": {
+        "n_matched": 2466,
+        "total_gt_non_n": 209,
+        "tp": 144,
+        "fn": 65,
+        "tn": 1711,
+        "fp": 546,
+        "recall_matched": 0.689,
+        "recall_e2e": 0.689,
+        "specificity_n": 0.75809,
+        "precision_non_n": 0.2087,
+        "pr_auc": 0.17216,
+        "auroc": 0.77403,
+        "per_class": {
+          "N": {
+            "n": 2257,
+            "correct": 1711,
+            "rate": 0.75809
+          },
+          "S": {
+            "n": 209,
+            "correct": 144,
+            "rate": 0.689
+          },
+          "S_no232": {
+            "n": 209,
+            "correct": 144,
+            "rate": 0.689
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 1092.09269,
+        "precision_e2e": 0.2087
+      },
+      "matched_label_agreement": 0.993512
+    },
+    "228": {
+      "fp32": {
+        "n_matched": 1981,
+        "total_gt_non_n": 364,
+        "tp": 306,
+        "fn": 57,
+        "tn": 1414,
+        "fp": 204,
+        "recall_matched": 0.84298,
+        "recall_e2e": 0.84066,
+        "specificity_n": 0.87392,
+        "precision_non_n": 0.6,
+        "pr_auc": 0.84942,
+        "auroc": 0.87518,
+        "per_class": {
+          "N": {
+            "n": 1618,
+            "correct": 1414,
+            "rate": 0.87392
+          },
+          "S": {
+            "n": 3,
+            "correct": 1,
+            "rate": 0.33333
+          },
+          "V": {
+            "n": 360,
+            "correct": 305,
+            "rate": 0.84722
+          },
+          "S_no232": {
+            "n": 3,
+            "correct": 1,
+            "rate": 0.33333
+          }
+        },
+        "detector_fp_non_n": 5,
+        "detector_fn_non_n": 1,
+        "false_alarms_per_hour": 418.03548,
+        "precision_e2e": 0.59417
+      },
+      "w8a16": {
+        "n_matched": 1981,
+        "total_gt_non_n": 364,
+        "tp": 306,
+        "fn": 57,
+        "tn": 1422,
+        "fp": 196,
+        "recall_matched": 0.84298,
+        "recall_e2e": 0.84066,
+        "specificity_n": 0.87886,
+        "precision_non_n": 0.60956,
+        "pr_auc": 0.84825,
+        "auroc": 0.87288,
+        "per_class": {
+          "N": {
+            "n": 1618,
+            "correct": 1422,
+            "rate": 0.87886
+          },
+          "S": {
+            "n": 3,
+            "correct": 1,
+            "rate": 0.33333
+          },
+          "V": {
+            "n": 360,
+            "correct": 305,
+            "rate": 0.84722
+          },
+          "S_no232": {
+            "n": 3,
+            "correct": 1,
+            "rate": 0.33333
+          }
+        },
+        "detector_fp_non_n": 5,
+        "detector_fn_non_n": 1,
+        "false_alarms_per_hour": 402.03412,
+        "precision_e2e": 0.60355
+      },
+      "matched_label_agreement": 0.989904
+    },
+    "231": {
+      "fp32": {
+        "n_matched": 1565,
+        "total_gt_non_n": 3,
+        "tp": 2,
+        "fn": 1,
+        "tn": 1562,
+        "fp": 0,
+        "recall_matched": 0.66667,
+        "recall_e2e": 0.66667,
+        "specificity_n": 1.0,
+        "precision_non_n": 1.0,
+        "pr_auc": 0.66759,
+        "auroc": 0.76846,
+        "per_class": {
+          "N": {
+            "n": 1562,
+            "correct": 1562,
+            "rate": 1.0
+          },
+          "S": {
+            "n": 1,
+            "correct": 0,
+            "rate": 0.0
+          },
+          "V": {
+            "n": 2,
+            "correct": 2,
+            "rate": 1.0
+          },
+          "S_no232": {
+            "n": 1,
+            "correct": 0,
+            "rate": 0.0
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 0.0,
+        "precision_e2e": 1.0
+      },
+      "w8a16": {
+        "n_matched": 1565,
+        "total_gt_non_n": 3,
+        "tp": 2,
+        "fn": 1,
+        "tn": 1562,
+        "fp": 0,
+        "recall_matched": 0.66667,
+        "recall_e2e": 0.66667,
+        "specificity_n": 1.0,
+        "precision_non_n": 1.0,
+        "pr_auc": 0.66759,
+        "auroc": 0.76867,
+        "per_class": {
+          "N": {
+            "n": 1562,
+            "correct": 1562,
+            "rate": 1.0
+          },
+          "S": {
+            "n": 1,
+            "correct": 0,
+            "rate": 0.0
+          },
+          "V": {
+            "n": 2,
+            "correct": 2,
+            "rate": 1.0
+          },
+          "S_no232": {
+            "n": 1,
+            "correct": 0,
+            "rate": 0.0
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 0.0,
+        "precision_e2e": 1.0
+      },
+      "matched_label_agreement": 1.0
+    },
+    "232": {
+      "fp32": {
+        "n_matched": 1776,
+        "total_gt_non_n": 1379,
+        "tp": 1358,
+        "fn": 21,
+        "tn": 370,
+        "fp": 27,
+        "recall_matched": 0.98477,
+        "recall_e2e": 0.98477,
+        "specificity_n": 0.93199,
+        "precision_non_n": 0.98051,
+        "pr_auc": 0.99705,
+        "auroc": 0.99339,
+        "per_class": {
+          "N": {
+            "n": 397,
+            "correct": 370,
+            "rate": 0.93199
+          },
+          "S": {
+            "n": 1379,
+            "correct": 1358,
+            "rate": 0.98477
+          }
+        },
+        "detector_fp_non_n": 1,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 56.00475,
+        "precision_e2e": 0.9798
+      },
+      "w8a16": {
+        "n_matched": 1776,
+        "total_gt_non_n": 1379,
+        "tp": 1356,
+        "fn": 23,
+        "tn": 373,
+        "fp": 24,
+        "recall_matched": 0.98332,
+        "recall_e2e": 0.98332,
+        "specificity_n": 0.93955,
+        "precision_non_n": 0.98261,
+        "pr_auc": 0.9971,
+        "auroc": 0.99354,
+        "per_class": {
+          "N": {
+            "n": 397,
+            "correct": 373,
+            "rate": 0.93955
+          },
+          "S": {
+            "n": 1379,
+            "correct": 1356,
+            "rate": 0.98332
+          }
+        },
+        "detector_fp_non_n": 1,
+        "detector_fn_non_n": 0,
+        "false_alarms_per_hour": 50.00424,
+        "precision_e2e": 0.9819
+      },
+      "matched_label_agreement": 0.996059
+    },
+    "233": {
+      "fp32": {
+        "n_matched": 3067,
+        "total_gt_non_n": 846,
+        "tp": 841,
+        "fn": 2,
+        "tn": 827,
+        "fp": 1397,
+        "recall_matched": 0.99763,
+        "recall_e2e": 0.99409,
+        "specificity_n": 0.37185,
+        "precision_non_n": 0.37578,
+        "pr_auc": 0.90817,
+        "auroc": 0.94954,
+        "per_class": {
+          "N": {
+            "n": 2224,
+            "correct": 827,
+            "rate": 0.37185
+          },
+          "S": {
+            "n": 7,
+            "correct": 6,
+            "rate": 0.85714
+          },
+          "V": {
+            "n": 825,
+            "correct": 825,
+            "rate": 1.0
+          },
+          "F": {
+            "n": 11,
+            "correct": 10,
+            "rate": 0.90909
+          },
+          "S_no232": {
+            "n": 7,
+            "correct": 6,
+            "rate": 0.85714
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 3,
+        "false_alarms_per_hour": 2794.23717,
+        "precision_e2e": 0.37578
+      },
+      "w8a16": {
+        "n_matched": 3067,
+        "total_gt_non_n": 846,
+        "tp": 839,
+        "fn": 4,
+        "tn": 857,
+        "fp": 1367,
+        "recall_matched": 0.99526,
+        "recall_e2e": 0.99173,
+        "specificity_n": 0.38534,
+        "precision_non_n": 0.38033,
+        "pr_auc": 0.90501,
+        "auroc": 0.94774,
+        "per_class": {
+          "N": {
+            "n": 2224,
+            "correct": 857,
+            "rate": 0.38534
+          },
+          "S": {
+            "n": 7,
+            "correct": 5,
+            "rate": 0.71429
+          },
+          "V": {
+            "n": 825,
+            "correct": 824,
+            "rate": 0.99879
+          },
+          "F": {
+            "n": 11,
+            "correct": 10,
+            "rate": 0.90909
+          },
+          "S_no232": {
+            "n": 7,
+            "correct": 5,
+            "rate": 0.71429
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 3,
+        "false_alarms_per_hour": 2734.23207,
+        "precision_e2e": 0.38033
+      },
+      "matched_label_agreement": 0.988262
+    },
+    "234": {
+      "fp32": {
+        "n_matched": 2743,
+        "total_gt_non_n": 53,
+        "tp": 11,
+        "fn": 41,
+        "tn": 2675,
+        "fp": 16,
+        "recall_matched": 0.21154,
+        "recall_e2e": 0.20755,
+        "specificity_n": 0.99405,
+        "precision_non_n": 0.40741,
+        "pr_auc": 0.26662,
+        "auroc": 0.76211,
+        "per_class": {
+          "N": {
+            "n": 2691,
+            "correct": 2675,
+            "rate": 0.99405
+          },
+          "S": {
+            "n": 50,
+            "correct": 9,
+            "rate": 0.18
+          },
+          "V": {
+            "n": 2,
+            "correct": 2,
+            "rate": 1.0
+          },
+          "S_no232": {
+            "n": 50,
+            "correct": 9,
+            "rate": 0.18
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 1,
+        "false_alarms_per_hour": 32.00272,
+        "precision_e2e": 0.40741
+      },
+      "w8a16": {
+        "n_matched": 2743,
+        "total_gt_non_n": 53,
+        "tp": 11,
+        "fn": 41,
+        "tn": 2675,
+        "fp": 16,
+        "recall_matched": 0.21154,
+        "recall_e2e": 0.20755,
+        "specificity_n": 0.99405,
+        "precision_non_n": 0.40741,
+        "pr_auc": 0.2888,
+        "auroc": 0.79942,
+        "per_class": {
+          "N": {
+            "n": 2691,
+            "correct": 2675,
+            "rate": 0.99405
+          },
+          "S": {
+            "n": 50,
+            "correct": 9,
+            "rate": 0.18
+          },
+          "V": {
+            "n": 2,
+            "correct": 2,
+            "rate": 1.0
+          },
+          "S_no232": {
+            "n": 50,
+            "correct": 9,
+            "rate": 0.18
+          }
+        },
+        "detector_fp_non_n": 0,
+        "detector_fn_non_n": 1,
+        "false_alarms_per_hour": 32.00272,
+        "precision_e2e": 0.40741
+      },
+      "matched_label_agreement": 0.999271
+    }
+  }
+}
